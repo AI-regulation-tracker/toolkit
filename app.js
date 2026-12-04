@@ -66,7 +66,17 @@
       sisterT: "AI 규제 트래커도 함께 보세요", sisterP: "EU, 한국, 미국 등 18개 AI 규제의 의무와 일정을 정리한 자매 사이트입니다.", sisterBtn: "규제 트래커 열기 →",
       sister: "자매 사이트: AI 규제 트래커 ↗",
       footer: "도구 정보는 각 공식 페이지를 바탕으로 정리했으며, 특정 도구를 보증하거나 법률 자문을 제공하지 않습니다. 라이선스와 최신 상태는 원 저장소에서 확인하세요.",
-      notFound: "해당 도구를 찾을 수 없습니다."
+      notFound: "해당 도구를 찾을 수 없습니다.",
+      startTitle: "무엇부터 찾을까요?", startSub: "지금 상황에 맞는 입구를 고르세요. 필요한 것만 보여 드립니다.",
+      paths: [
+        { ic: "◎", h: "생애주기 단계로 찾기", p: "기획, 데이터, 개발, 검증, 배포, 운영 중 지금 단계의 도구", href: "#/tools?focus=stage" },
+        { ic: "⚖", h: "신뢰성 과제로 찾기", p: "영향평가, 편향, 안전성, 프라이버시 등 해결할 과제부터", href: "#/trust/impact" },
+        { ic: "§", h: "규제 의무로 찾기", p: "EU AI법·AI기본법 의무별로 쓸 수 있는 도구", href: "#/map?go=duty" },
+        { ic: "▦", h: "ISO 표준으로 찾기", p: "AI·안전·윤리 표준과 생애주기의 연결", href: "#/iso" }
+      ],
+      finderTitle: "빠른 찾기", finderStage: "지금 단계", finderNeed: "필요한 과제", finderBtn: "도구 보기", anyStage: "모든 단계", anyNeed: "모든 과제",
+      moreFilters: "분야·유형 필터", showing: function (n, all) { return "전체 " + all + "개 중 " + n + "개"; }, clearAll: "모두 지우기",
+      onPage: "이 페이지에서", toTop: "맨 위로", moreTools: function (n) { return "+ " + n + "개 더 보기 →"; }
     },
     en: {
       brand: "AI Lifecycle Toolkit",
@@ -107,7 +117,17 @@
       sisterT: "See the AI Regulation Tracker too", sisterP: "Our sister site covering obligations and deadlines for 18 AI laws across the EU, Korea, the US and more.", sisterBtn: "Open the tracker →",
       sister: "Sister site: AI Regulation Tracker ↗",
       footer: "Tool details are summarised from each project's official pages. We don't endorse any tool, and this isn't legal advice. Check the original repository for current licence and status.",
-      notFound: "We couldn't find that tool."
+      notFound: "We couldn't find that tool.",
+      startTitle: "Where do you want to start?", startSub: "Pick the way in that matches your situation — you'll only see what's relevant.",
+      paths: [
+        { ic: "◎", h: "By lifecycle stage", p: "Tools for the stage you're in: plan, data, build, verify, deploy, operate", href: "#/tools?focus=stage" },
+        { ic: "⚖", h: "By trust need", p: "Start from the task: impact assessment, bias, safety, privacy and more", href: "#/trust/impact" },
+        { ic: "§", h: "By regulatory duty", p: "Tools that help with each EU AI Act and Korea AI Basic Act duty", href: "#/map?go=duty" },
+        { ic: "▦", h: "By ISO standard", p: "AI, safety and ethics standards linked to the lifecycle", href: "#/iso" }
+      ],
+      finderTitle: "Quick finder", finderStage: "Your stage", finderNeed: "Your need", finderBtn: "Show tools", anyStage: "Any stage", anyNeed: "Any need",
+      moreFilters: "Category & type filters", showing: function (n, all) { return n + " of " + all + " tools"; }, clearAll: "Clear all",
+      onPage: "On this page", toTop: "Back to top", moreTools: function (n) { return "+ " + n + " more →"; }
     }
   };
 
@@ -186,7 +206,12 @@
       '<div class="stats"><div class="stat"><b>' + TOOLS.length + "</b><span>" + esc(tt.stTools) + '</span></div><div class="stat"><b>' + STAGES.length + "</b><span>" + esc(tt.stStages) +
       '</span></div><div class="stat"><b>' + CAT_KEYS.length + "</b><span>" + esc(tt.stCats) + '</span></div><div class="stat"><b>' + oss + "</b><span>" + esc(tt.stOss) + "</span></div></div></div></section>";
 
-    h += '<div class="wrap"><section class="block"><div class="sec-head"><div><h2>' + esc(tt.lifecycle) + "</h2><p>" + esc(state.lens === "iso" ? tt.lifecycleSubIso : tt.lifecycleSub) + '</p></div>' + lensToggle() + '</div>' +
+    h += '<div class="wrap"><section class="block start"><div class="sec-head"><div><h2>' + esc(tt.startTitle) + "</h2><p>" + esc(tt.startSub) + "</p></div></div>" +
+      '<div class="finder card"><b class="ft">' + esc(tt.finderTitle) + '</b><label><span>' + esc(tt.finderStage) + '</span><select id="f-stage"><option value="all">' + esc(tt.anyStage) + "</option>" +
+      STAGES.map(function (s) { return '<option value="' + s.id + '">' + esc(L(s.name)) + "</option>"; }).join("") + '</select></label><label><span>' + esc(tt.finderNeed) + '</span><select id="f-dim"><option value="all">' + esc(tt.anyNeed) + "</option>" +
+      DIMS.map(function (d) { return '<option value="' + d.id + '">' + esc(L(d.name)) + "</option>"; }).join("") + '</select></label><button class="btn primary" id="f-go">' + esc(tt.finderBtn) + ' <span id="f-n"></span></button></div>' +
+      '<div class="paths">' + tt.paths.map(function (x) { return '<a class="card path" href="' + x.href + '"><span class="pi">' + x.ic + "</span><b>" + esc(x.h) + "</b><span>" + esc(x.p) + "</span></a>"; }).join("") + "</div></section>";
+    h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.lifecycle) + "</h2><p>" + esc(state.lens === "iso" ? tt.lifecycleSubIso : tt.lifecycleSub) + '</p></div>' + lensToggle() + '</div>' +
       (state.lens === "iso" ? '<div class="card iso-note"><b>ISO/IEC 5338:2023</b> — ' + esc(tt.isoNote) + ' <a href="https://www.iso.org/standard/81118.html" target="_blank" rel="noopener">iso.org ↗</a></div>' : "") +
       '<div class="lc' + (STAGES.length > 6 ? " lc-8" : "") + '" id="lc">';
     STAGES.forEach(function (s, i) {
@@ -203,12 +228,6 @@
       h += '<a class="card dim" style="--c:' + d.color + '" href="#/trust/' + d.id + '"><span class="di">' + d.icon + "</span><b>" + esc(L(d.name)) + "</b><span>" + esc(tt.nTools(n)) + "</span></a>";
     });
     h += "</div></section>";
-    h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.byCat) + "</h2><p>" + esc(tt.byCatSub) + '</p></div><a href="#/map">' + esc(tt.navMap) + ' →</a></div><div class="cats">';
-    CAT_KEYS.forEach(function (c) {
-      var n = TOOLS.filter(function (x) { return x.category === c; }).length;
-      h += '<a class="card cat" style="border-top-color:' + CATS[c].color + '" href="#/tools?cat=' + c + '"><h3>' + esc(L(CATS[c].name)) + '</h3><div class="n">' + esc(tt.nTools(n)) + "</div><ul>" +
-        (CATS[c].duties[lang] || []).slice(0, 2).map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul></a>";
-    });
     h += "</div></section>" + crosslink() + "</div>";
 
     return { html: h, after: function () {
@@ -217,9 +236,9 @@
         var list = toolsIn(s.id);
         var procs = s.processes ? '<div class="procs"><span class="lbl">' + esc(t().processes) + "</span>" + (s.processes[lang] || []).map(function (p) { return '<span class="proc' + (/AI/.test(p) && /특화|specific/.test(p) ? " ai" : "") + '">' + esc(p) + "</span>"; }).join("") + "</div>" : "";
         $("stage-panel").innerHTML = "<h3>" + (s.icon || ISO_ICON[s.id]) + " " + esc(L(s.name)) + '</h3><p class="sub">' + esc(L(s.desc)) + "</p>" + procs + '<div class="mini-grid">' +
-          list.map(function (x) {
+          list.slice(0, 8).map(function (x) {
             return '<a class="mini" href="#/tool/' + x.id + '"><span class="dot" style="background:' + CATS[x.category].color + '"></span><span><b>' + esc(x.name) + "</b><span>" + esc(L(CATS[x.category].name)) + "</span></span></a>";
-          }).join("") + '</div><p style="margin:16px 0 0"><a style="font-weight:700;color:#0f766e;text-decoration:none" href="#/tools?stage=' + s.id + '">' + esc(t().seeStage) + "</a></p>";
+          }).join("") + '</div><p style="margin:16px 0 0"><a style="font-weight:700;color:#0f766e;text-decoration:none" href="#/tools?stage=' + s.id + '">' + esc(list.length > 8 ? t().moreTools(list.length - 8) : t().seeStage) + "</a></p>";
         document.querySelectorAll("#lc .stage").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-stage") === state.homeStage); });
       }
       $("lc").addEventListener("click", function (ev) {
@@ -227,21 +246,31 @@
         state.homeStage = b.getAttribute("data-stage"); drawPanel();
       });
       drawPanel(); bindLens();
+      function fcount() {
+        var st = $("f-stage").value, dm = $("f-dim").value;
+        var n = TOOLS.filter(function (x) { return (st === "all" || stagesOf(x).indexOf(st) >= 0) && (dm === "all" || dimsOf(x).indexOf(dm) >= 0); }).length;
+        $("f-n").textContent = "(" + n + ")";
+      }
+      $("f-stage").addEventListener("change", fcount); $("f-dim").addEventListener("change", fcount); fcount();
+      $("f-go").addEventListener("click", function () {
+        var q = []; if ($("f-stage").value !== "all") q.push("stage=" + $("f-stage").value); if ($("f-dim").value !== "all") q.push("dim=" + $("f-dim").value);
+        location.hash = "#/tools" + (q.length ? "?" + q.join("&") : "");
+      });
     } };
   }
 
   function pageTools(params) {
     var tt = t();
-    if (params.stage) state.stage = params.stage;
-    if (params.cat) state.cat = params.cat;
-    if (params.dim) state.dim = params.dim;
+    state.stage = params.stage || "all"; state.cat = params.cat || "all"; state.dim = params.dim || "all"; state.type = params.type || "all"; state.q = params.q || "";
+    var moreOpen = state.cat !== "all" || state.type !== "all";
     var h = '<section class="page-head"><div class="wrap"><h1>' + esc(tt.allTitle) + "</h1><p>" + esc(tt.allSub) + "</p></div></section>" +
       '<div class="wrap"><div class="filters"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" autocomplete="off" placeholder="' + esc(tt.search) + '" value="' + esc(state.q) + '"></div>' +
-      lensToggle() + chipRow(tt.fStage, "stage", STAGES.map(function (s) { return s.id; }), stageName, state.stage) +
+      '<div class="frow' + (params.focus === "stage" ? " focus" : "") + '">' + chipRow(tt.fStage, "stage", STAGES.map(function (s) { return s.id; }), stageName, state.stage) + lensToggle() + "</div>" +
       chipRow(tt.fDim, "dim", DIMS.map(function (d) { return d.id; }), function (d) { return L(DIM_BY[d].name); }, state.dim) +
+      '<details class="more"' + (moreOpen ? " open" : "") + "><summary>" + esc(tt.moreFilters) + "</summary>" +
       chipRow(tt.fCat, "cat", CAT_KEYS, function (c) { return L(CATS[c].name); }, state.cat) +
-      chipRow(tt.fType, "type", TYPES, function (x) { return tt.type[x]; }, state.type) +
-      '</div><p class="count" id="count"></p><div class="grid" id="grid"></div></div>';
+      chipRow(tt.fType, "type", TYPES, function (x) { return tt.type[x]; }, state.type) + "</details>" +
+      '</div><div class="active-bar" id="active"></div><div class="grid" id="grid"></div></div>';
     return { html: h, after: function () {
       function draw() {
         var s = state.q.trim().toLowerCase();
@@ -253,7 +282,12 @@
           if (!s) return true;
           return [x.name, x.maintainer, x.desc.ko, x.desc.en, (x.tags || []).join(" "), CATS[x.category].name.ko, CATS[x.category].name.en].join(" ").toLowerCase().indexOf(s) >= 0;
         });
-        $("count").textContent = tt.nTools(list.length);
+        var act = [], labels = { stage: stageName, dim: function (v) { return L(DIM_BY[v].name); }, cat: function (v) { return L(CATS[v].name); }, type: function (v) { return tt.type[v]; } };
+        ["stage", "dim", "cat", "type"].forEach(function (k) { if (state[k] !== "all") act.push('<button class="pill" data-k="' + k + '">' + esc(labels[k](state[k])) + " ✕</button>"); });
+        if (state.q.trim()) act.push('<button class="pill" data-k="q">“' + esc(state.q.trim()) + '” ✕</button>');
+        $("active").innerHTML = '<b>' + esc(tt.showing(list.length, TOOLS.length)) + "</b>" + act.join("") + (act.length > 1 ? '<button class="clear" data-k="all">' + esc(tt.clearAll) + "</button>" : "");
+        var qs = []; ["stage", "dim", "cat", "type"].forEach(function (k) { if (state[k] !== "all") qs.push(k + "=" + state[k]); });
+        try { history.replaceState(null, "", "#/tools" + (qs.length ? "?" + qs.join("&") : "")); } catch (e) {}
         $("grid").innerHTML = list.length ? list.map(toolCard).join("") : '<p class="empty">' + esc(tt.empty) + "</p>";
         document.querySelectorAll(".chips").forEach(function (row) {
           var k = row.getAttribute("data-key");
@@ -261,6 +295,12 @@
         });
       }
       $("q").addEventListener("input", function (ev) { state.q = ev.target.value; draw(); });
+      $("active").addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-k]"); if (!b) return; var k = b.getAttribute("data-k");
+        if (k === "all") { state.stage = state.dim = state.cat = state.type = "all"; state.q = ""; $("q").value = ""; }
+        else if (k === "q") { state.q = ""; $("q").value = ""; } else state[k] = "all";
+        draw();
+      });
       bindLens();
       document.querySelectorAll(".chips").forEach(function (row) {
         row.addEventListener("click", function (ev) {
@@ -324,7 +364,7 @@
     });
     h += "</tbody></table></div></section>";
 
-    h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.dutyMap) + '</h2><p>' + esc(tt.dutiesNote) + '</p></div></div><div class="dutymap">';
+    h += '<section class="block" id="sec-duty"><div class="sec-head"><div><h2>' + esc(tt.dutyMap) + '</h2><p>' + esc(tt.dutiesNote) + '</p></div></div><div class="dutymap">';
     CAT_KEYS.forEach(function (c) {
       var list = TOOLS.filter(function (x) { return x.category === c; });
       (CATS[c].duties[lang] || []).forEach(function (d) {
@@ -462,7 +502,32 @@
     document.querySelectorAll("#nav-links a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-route") === name); });
     if (typeof out === "string") app.innerHTML = '<div class="fade">' + out + "</div>";
     else { app.innerHTML = '<div class="fade">' + out.html + "</div>"; out.after(); }
+    sectionNav(name, r);
     if (!keepScroll) window.scrollTo(0, 0);
+    if (r.params.go) { var tgt = document.getElementById("sec-" + r.params.go); if (tgt) setTimeout(function () { window.scrollTo(0, tgt.getBoundingClientRect().top + window.scrollY - 120); }, 30); }
+  }
+  function sectionNav(name, r) {
+    var old = document.getElementById("totop"); if (old) old.remove();
+    if (name === "home" || r.path === "/tools") return;
+    var heads = [].slice.call(document.querySelectorAll("#app .article > section > h2, #app section.block > .sec-head h2"));
+    heads = heads.filter(function (h) { return h.querySelector(".num") || h.closest(".sec-head"); });
+    if (heads.length < 3) return;
+    var items = heads.map(function (h, i) {
+      var sec = h.closest("section"); if (!sec.id) sec.id = "s" + i;
+      var txt = h.cloneNode(true); [].forEach.call(txt.querySelectorAll(".num,.muted,.bigicon"), function (n) { n.remove(); });
+      return '<a href="#" data-to="' + sec.id + '">' + esc(txt.textContent.trim()) + "</a>";
+    });
+    var bar = document.createElement("nav"); bar.className = "onpage";
+    bar.innerHTML = '<div class="wrap"><span class="lbl">' + esc(t().onPage) + "</span>" + items.join("") + "</div>";
+    var anchor = document.querySelector("#app .page-head, #app .law-hero");
+    if (anchor) anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+    bar.addEventListener("click", function (ev) {
+      var a = ev.target.closest("a[data-to]"); if (!a) return; ev.preventDefault();
+      var el = document.getElementById(a.getAttribute("data-to")); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 120, behavior: "smooth" });
+    });
+    var top = document.createElement("button"); top.id = "totop"; top.className = "totop"; top.textContent = "↑"; top.title = t().toTop;
+    top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+    document.body.appendChild(top);
   }
   document.querySelectorAll(".lang button").forEach(function (b) {
     b.addEventListener("click", function () {
