@@ -10,6 +10,15 @@
   TOOLS.forEach(function (t) { BY_ID[t.id] = t; });
   var CAT_KEYS = Object.keys(CATS);
   var DIMS = window.TRUST_DIMS || [];
+  var ISO_LAYERS = window.ISO_LAYERS || [];
+  var STDS = window.ISO_STANDARDS || [];
+  var LAYER_BY = {}; ISO_LAYERS.forEach(function (l) { LAYER_BY[l.id] = l; });
+  var STD_BY = {}; STDS.forEach(function (x) { STD_BY[x.id] = x; });
+  var ISO2OECD = { inception: ["plan"], design: ["data", "build"], vv: ["verify"], deployment: ["deploy"], operation: ["operate"], contval: ["operate"], reeval: ["operate"], retirement: ["operate"] };
+  function stdStages(x) {
+    if (state.lens === "iso") return x.stages;
+    var out = []; x.stages.forEach(function (s) { (ISO2OECD[s] || []).forEach(function (o) { if (out.indexOf(o) < 0) out.push(o); }); }); return out;
+  }
   var TMAP = window.TRUST_MAP || {};
   var DIM_BY = {}; DIMS.forEach(function (d) { DIM_BY[d.id] = d; });
   function dimsOf(x) { return TMAP[x.id] || []; }
@@ -24,6 +33,10 @@
       trustTitle: "신뢰성 관점으로 찾기", trustSub: "영향평가, 위험관리, 편향, 안전성처럼 지금 필요한 신뢰성 과제에서 출발해 도구를 찾아보세요.",
       trustHead: "신뢰할 수 있는 AI의 핵심 과제", trustHeadSub: "과제를 고르면 의미, 관련 규제, 점검 질문, 쓸 수 있는 도구를 한 번에 보여 줍니다.",
       tWhat: "무엇인가", tRules: "관련 규제·기준", tQuestions: "스스로 점검할 질문", tWhere: "생애주기에서 어디에 쓰이나", tTools: "이 과제에 쓸 수 있는 도구",
+      navIso: "ISO 지도", isoTitle: "AI 관련 ISO 표준 지도", isoSub: "AI·안전·윤리 관련 ISO/IEC 표준을 계층별로 정리하고, 생애주기 단계와 신뢰성 원칙에 연결했습니다. 행을 누르면 자세히 볼 수 있습니다.",
+      isoLayer: "계층", isoPrinciple: "원칙", isoMatrix: "표준 × 생애주기", isoByPrinciple: "원칙별 관련 표준", isoStdNote: "표준과 단계·원칙의 연결은 이 사이트의 해석입니다. 표준 본문은 ISO에서 구매해야 하며, 여기에는 공개된 개요만 정리했습니다.",
+      dev: "개발 중", pub: "발행", kindLbl: { IS: "국제표준", TS: "기술규격", TR: "기술보고서", PAS: "공개규격" }, stdCount: function (n) { return n + "개 표준"; },
+      backIso: "← ISO 지도", relTools: "관련 도구", openIso: "ISO 페이지 열기 ↗", principles: "관련 원칙", layerLbl: "계층", statusLbl: "상태", kindTitle: "문서 유형",
       fDim: "신뢰성", dimsOfTool: "도움이 되는 신뢰성 과제", trustNote: "도구와 과제의 연결은 이 사이트의 분류입니다.",
       eyebrow: "신뢰할 수 있는 AI 도구", heroA: "AI 생애주기 단계마다", heroB: "쓸 수 있는 도구를 한눈에",
       lead: "기획부터 운영까지, 각 단계에서 위험관리·공정성·설명가능성·보안·모니터링에 쓸 수 있는 도구를 모았습니다. 각 도구가 어떤 규제 의무에 도움이 되는지도 함께 보여 줍니다.",
@@ -61,6 +74,10 @@
       trustTitle: "Start from a trust need", trustSub: "Begin with the trustworthiness task in front of you — impact assessment, risk management, bias, safety — and find the tools for it.",
       trustHead: "Core trustworthy-AI tasks", trustHeadSub: "Pick a task to see what it means, the rules behind it, questions to check, and the tools that help.",
       tWhat: "What it is", tRules: "Related rules and standards", tQuestions: "Questions to ask yourself", tWhere: "Where it sits in the lifecycle", tTools: "Tools for this task",
+      navIso: "ISO map", isoTitle: "Map of AI-related ISO standards", isoSub: "AI, safety and ethics ISO/IEC standards, grouped in layers and linked to lifecycle stages and trust principles. Click a row for details.",
+      isoLayer: "Layer", isoPrinciple: "Principle", isoMatrix: "Standards × lifecycle", isoByPrinciple: "Standards by principle", isoStdNote: "Linking standards to stages and principles is this site's interpretation. Full texts are sold by ISO; only public summaries are used here.",
+      dev: "In development", pub: "Published", kindLbl: { IS: "International Standard", TS: "Technical Specification", TR: "Technical Report", PAS: "Publicly Available Spec." }, stdCount: function (n) { return n + (n === 1 ? " standard" : " standards"); },
+      backIso: "← ISO map", relTools: "Related tools", openIso: "Open ISO page ↗", principles: "Related principles", layerLbl: "Layer", statusLbl: "Status", kindTitle: "Document type",
       fDim: "Trust need", dimsOfTool: "Trust tasks it supports", trustNote: "Linking tools to tasks is this site's own classification.",
       eyebrow: "Trustworthy AI tools", heroA: "The right tool for", heroB: "every stage of the AI lifecycle",
       lead: "Tools for risk management, fairness, explainability, security and monitoring — from planning to operation — with the regulatory duties each one helps you meet.",
@@ -100,7 +117,7 @@
     if (saved === "ko" || saved === "en") lang = saved;
     else if ((navigator.language || "").indexOf("ko") !== 0) lang = "en";
   } catch (e) {}
-  var state = { stage: "all", cat: "all", type: "all", dim: "all", q: "", homeStage: "plan", lens: "oecd" };
+  var state = { stage: "all", cat: "all", type: "all", dim: "all", q: "", homeStage: "plan", lens: "oecd", isoLayer: "all", isoDim: "all" };
   try { if (localStorage.getItem("toolkit-lens") === "iso") state.lens = "iso"; } catch (e) {}
   function setLens(l) {
     state.lens = l; STAGES = l === "iso" ? ISO : OECD;
@@ -319,6 +336,83 @@
     return { html: h, after: bindLens };
   }
 
+  function pageIso() {
+    var tt = t();
+    var h = '<section class="page-head"><div class="wrap"><h1>' + esc(tt.isoTitle) + "</h1><p>" + esc(tt.isoSub) + "</p></div></section>" +
+      '<div class="wrap"><div class="filters">' + lensToggle() +
+      chipRow(tt.isoLayer, "isoLayer", ISO_LAYERS.map(function (l) { return l.id; }), function (l) { return L(LAYER_BY[l].name); }, state.isoLayer) +
+      chipRow(tt.isoPrinciple, "isoDim", DIMS.map(function (d) { return d.id; }), function (d) { return L(DIM_BY[d].name); }, state.isoDim) +
+      '</div><p class="count" id="iso-count"></p><div class="matrix-wrap"><table class="matrix isom" id="iso-table"></table></div>' +
+      '<p class="muted small" style="margin-top:10px">' + esc(tt.isoStdNote) + "</p>" +
+      '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.isoByPrinciple) + '</h2></div></div><div class="dutymap" id="iso-by-dim"></div></section></div>';
+    return { html: h, after: function () {
+      function draw() {
+        var list = STDS.filter(function (x) {
+          if (state.isoLayer !== "all" && x.layer !== state.isoLayer) return false;
+          if (state.isoDim !== "all" && x.dims.indexOf(state.isoDim) < 0) return false;
+          return true;
+        });
+        $("iso-count").textContent = tt.stdCount(list.length);
+        var out = "<thead><tr><th>" + esc(tt.isoLayer) + " / " + esc(lang === "ko" ? "표준" : "Standard") + "</th>" +
+          STAGES.map(function (s) { return '<th class="c">' + esc(L(s.name)) + (s.aiSpecific ? ' <span class="ai-badge">AI</span>' : "") + "</th>"; }).join("") + "<th>" + esc(tt.isoPrinciple) + "</th></tr></thead><tbody>";
+        ISO_LAYERS.forEach(function (ly) {
+          var rows = list.filter(function (x) { return x.layer === ly.id; });
+          if (!rows.length) return;
+          out += '<tr class="layer-row"><td colspan="' + (STAGES.length + 2) + '" style="border-left:4px solid ' + ly.color + '"><b>' + esc(L(ly.name)) + '</b> <span class="muted">— ' + esc(L(ly.desc)) + "</span></td></tr>";
+          rows.forEach(function (x) {
+            var st = stdStages(x);
+            out += '<tr class="srow" data-id="' + x.id + '"><th style="border-left:4px solid ' + ly.color + '"><a href="#/iso/' + x.id + '">' + esc(x.code) + "</a>" +
+              (x.status === "dev" ? ' <span class="devtag">' + esc(tt.dev) + "</span>" : "") + "<span>" + esc(L(x.title)) + "</span></th>" +
+              STAGES.map(function (s) { return '<td class="c">' + (st.indexOf(s.id) >= 0 ? '<i class="dot-on" style="background:' + ly.color + '"></i>' : '<i class="dot-off"></i>') + "</td>"; }).join("") +
+              '<td class="pr">' + x.dims.map(function (d) { var D = DIM_BY[d]; return '<span class="pdot" title="' + esc(L(D.name)) + '" style="background:' + D.color + '">' + D.icon + "</span>"; }).join("") + "</td></tr>";
+          });
+        });
+        $("iso-table").innerHTML = out + "</tbody>";
+        $("iso-table").onclick = function (ev) { var r = ev.target.closest(".srow"); if (r && !ev.target.closest("a")) location.hash = "#/iso/" + r.getAttribute("data-id"); };
+        $("iso-by-dim").innerHTML = DIMS.map(function (d) {
+          var ss = STDS.filter(function (x) { return x.dims.indexOf(d.id) >= 0; });
+          return '<div class="card" style="border-left:4px solid ' + d.color + '"><h4>' + d.icon + " " + esc(L(d.name)) + ' <span class="muted" style="font-weight:600">' + ss.length + '</span></h4><div class="chips">' +
+            ss.map(function (x) { return '<a class="chip" href="#/iso/' + x.id + '">' + esc(x.code.replace(/:\d{4}.*$/, "").replace(/ \(.*\)$/, "")) + "</a>"; }).join("") + "</div></div>";
+        }).join("");
+        document.querySelectorAll(".chips[data-key]").forEach(function (row) {
+          var k = row.getAttribute("data-key");
+          row.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-v") === state[k]); });
+        });
+      }
+      document.querySelectorAll(".chips[data-key]").forEach(function (row) {
+        row.addEventListener("click", function (ev) { var b = ev.target.closest(".chip"); if (!b) return; state[row.getAttribute("data-key")] = b.getAttribute("data-v"); draw(); });
+      });
+      bindLens(); draw();
+    } };
+  }
+
+  function pageIsoStd(id) {
+    var tt = t(), x = STD_BY[id];
+    if (!x) return '<div class="wrap"><p class="empty">' + esc(tt.notFound) + ' <a href="#/iso">' + esc(tt.backIso) + "</a></p></div>";
+    var ly = LAYER_BY[x.layer];
+    var h = '<section class="law-hero" style="background:linear-gradient(135deg,#062a35,' + ly.color + ')"><div class="wrap"><a class="crumb" href="#/iso">' + esc(tt.backIso) + "</a>" +
+      '<h1 style="margin-top:18px">' + esc(x.code) + '</h1><div class="official">' + esc(L(x.title)) + "</div>" +
+      '<div class="tags"><span class="tag">' + esc(L(ly.name)) + '</span><span class="tag">' + esc(tt.kindLbl[x.kind] || x.kind) + '</span><span class="tag">' + esc(x.status === "dev" ? tt.dev : tt.pub) + "</span></div>" +
+      '<a class="btn primary big-cta" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(tt.openIso) + "</a></div></section>";
+    h += '<div class="wrap"><div class="detail"><article class="article">';
+    h += '<section><h2><span class="num">01</span>' + esc(tt.about) + '</h2><p class="lede">' + esc(L(x.desc)) + "</p></section>";
+    var oecd = []; x.stages.forEach(function (s) { (ISO2OECD[s] || []).forEach(function (o) { if (oecd.indexOf(o) < 0) oecd.push(o); }); });
+    h += '<section><h2><span class="num">02</span>' + esc(tt.stagesUsed) + '</h2><div class="lbl-sm">ISO/IEC 5338</div><div class="lcbar lcbar-8">' +
+      ISO.map(function (s) { return '<div class="' + (x.stages.indexOf(s.id) >= 0 ? "on" : "") + (s.aiSpecific ? " ai" : "") + '">' + esc(L(s.name)) + "</div>"; }).join("") +
+      '</div><div class="lbl-sm" style="margin-top:14px">' + esc(tt.lensOecd) + '</div><div class="lcbar">' +
+      OECD.map(function (s) { return '<div class="' + (oecd.indexOf(s.id) >= 0 ? "on" : "") + '">' + esc(L(s.name)) + "</div>"; }).join("") + "</div></section>";
+    h += '<section><h2><span class="num">03</span>' + esc(tt.principles) + '</h2><div class="dchips">' + x.dims.map(function (d) { return dimChip(d, true); }).join("") + "</div></section>";
+    var rel = TOOLS.filter(function (y) { return y.id === x.tool; }).concat(
+      TOOLS.filter(function (y) { return y.id !== x.tool && dimsOf(y).some(function (d) { return x.dims.indexOf(d) >= 0; }); })
+        .map(function (y) { return { y: y, n: dimsOf(y).filter(function (d) { return x.dims.indexOf(d) >= 0; }).length }; })
+        .sort(function (a, b) { return b.n - a.n; }).slice(0, 6).map(function (o) { return o.y; }));
+    if (rel.length) h += '<section><h2><span class="num">04</span>' + esc(tt.relTools) + '</h2><div class="grid">' + rel.map(toolCard).join("") + "</div></section>";
+    h += '<p class="muted small">' + esc(tt.isoStdNote) + "</p></article>";
+    h += '<aside class="card facts"><dl><dt>' + esc(tt.layerLbl) + "</dt><dd>" + esc(L(ly.name)) + "</dd><dt>" + esc(tt.kindTitle) + "</dt><dd>" + esc(tt.kindLbl[x.kind] || x.kind) +
+      "</dd><dt>" + esc(tt.statusLbl) + "</dt><dd>" + esc(x.status === "dev" ? tt.dev : tt.pub) + "</dd></dl><div style='height:14px'></div></aside></div></div>";
+    return h;
+  }
+
   function pageTrust(id) {
     var tt = t(), d = DIM_BY[id] || DIMS[0];
     var list = TOOLS.filter(function (x) { return dimsOf(x).indexOf(d.id) >= 0; });
@@ -362,6 +456,8 @@
     else if ((m = r.path.match(/^\/tool\/(.+)$/))) { out = pageTool(m[1]); name = "tools"; if (BY_ID[m[1]]) document.title = BY_ID[m[1]].name + " · " + tt.brand; }
     else if (r.path === "/map") { out = pageMap(); name = "map"; }
     else if ((m = r.path.match(/^\/trust(?:\/(.+))?$/))) { out = pageTrust(m[1]); name = "trust"; }
+    else if (r.path === "/iso") { out = pageIso(); name = "iso"; }
+    else if ((m = r.path.match(/^\/iso\/(.+)$/))) { out = pageIsoStd(m[1]); name = "iso"; }
     else { out = pageHome(); }
     document.querySelectorAll("#nav-links a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-route") === name); });
     if (typeof out === "string") app.innerHTML = '<div class="fade">' + out + "</div>";

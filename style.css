@@ -356,3 +356,16 @@ table.xw{min-width:700px}
 .heat b{display:block;font-size:22px;line-height:1.1}
 .heat span{font-size:12px;font-weight:600}
 @media (max-width:640px){.heat{grid-template-columns:repeat(3,1fr)}.heat-8{grid-template-columns:repeat(2,1fr)}}
+.isom{min-width:1100px}
+.isom td.c,.isom th.c{text-align:center;vertical-align:middle;width:84px}
+.isom tbody th{width:340px}
+.isom tbody th a{font-weight:800;text-decoration:none}
+.isom tbody th a:hover{color:#0f766e}
+.isom .srow{cursor:pointer}
+.isom .srow:hover td,.isom .srow:hover th{background:color-mix(in srgb,#0f766e 6%,var(--card))}
+.isom .layer-row td{background:var(--bg);font-size:13px;padding:8px 10px}
+.dot-on{display:inline-block;width:14px;height:14px;border-radius:50%}
+.dot-off{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.pr{white-space:nowrap}
+.pdot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;color:#fff;font-size:12px;margin-right:3px}
+.devtag{font-size:10.5px;font-weight:800;color:#b45309;background:#fdf1de;border-radius:5px;padding:1px 6px;vertical-align:1px}
