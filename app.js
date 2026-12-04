@@ -238,7 +238,7 @@
         $("stage-panel").innerHTML = "<h3>" + (s.icon || ISO_ICON[s.id]) + " " + esc(L(s.name)) + '</h3><p class="sub">' + esc(L(s.desc)) + "</p>" + procs + '<div class="mini-grid">' +
           list.slice(0, 8).map(function (x) {
             return '<a class="mini" href="#/tool/' + x.id + '"><span class="dot" style="background:' + CATS[x.category].color + '"></span><span><b>' + esc(x.name) + "</b><span>" + esc(L(CATS[x.category].name)) + "</span></span></a>";
-          }).join("") + '</div><p style="margin:16px 0 0"><a style="font-weight:700;color:#0f766e;text-decoration:none" href="#/tools?stage=' + s.id + '">' + esc(list.length > 8 ? t().moreTools(list.length - 8) : t().seeStage) + "</a></p>";
+          }).join("") + '</div><p style="margin:16px 0 0"><a style="font-weight:700;color:var(--brand);text-decoration:none" href="#/tools?stage=' + s.id + '">' + esc(list.length > 8 ? t().moreTools(list.length - 8) : t().seeStage) + "</a></p>";
         document.querySelectorAll("#lc .stage").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-stage") === state.homeStage); });
       }
       $("lc").addEventListener("click", function (ev) {
@@ -430,7 +430,7 @@
     var tt = t(), x = STD_BY[id];
     if (!x) return '<div class="wrap"><p class="empty">' + esc(tt.notFound) + ' <a href="#/iso">' + esc(tt.backIso) + "</a></p></div>";
     var ly = LAYER_BY[x.layer];
-    var h = '<section class="law-hero" style="background:linear-gradient(135deg,#062a35,' + ly.color + ')"><div class="wrap"><a class="crumb" href="#/iso">' + esc(tt.backIso) + "</a>" +
+    var h = '<section class="law-hero" style="background:linear-gradient(135deg,#0E2A33,' + ly.color + ')"><div class="wrap"><a class="crumb" href="#/iso">' + esc(tt.backIso) + "</a>" +
       '<h1 style="margin-top:18px">' + esc(x.code) + '</h1><div class="official">' + esc(L(x.title)) + "</div>" +
       '<div class="tags"><span class="tag">' + esc(L(ly.name)) + '</span><span class="tag">' + esc(tt.kindLbl[x.kind] || x.kind) + '</span><span class="tag">' + esc(x.status === "dev" ? tt.dev : tt.pub) + "</span></div>" +
       '<a class="btn primary big-cta" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(tt.openIso) + "</a></div></section>";
