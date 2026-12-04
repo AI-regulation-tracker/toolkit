@@ -17,6 +17,8 @@ window.LC_STAGES = [
 
 // Category → the regulatory duties it typically supports (EU AI Act articles; Korea AI Basic Act articles).
 window.LC_CATEGORIES = {
+  impact:      { color: "#be185d", name: { ko: "영향평가", en: "Impact assessment" },
+    duties: { ko: ["EU AI법 제27조 기본권 영향평가(FRIA, 2027.12.2.부터)", "한국 AI기본법 제35조 고영향 AI 영향평가(노력 의무)", "유럽평의회 AI 기본협약 위험·영향 평가"], en: ["EU AI Act Art. 27 fundamental rights impact assessment (FRIA, from 2 Dec 2027)", "Korea AI Basic Act Art. 35 high-impact AI impact assessment (best-effort duty)", "Council of Europe AI Convention risk and impact assessment"] } },
   governance:  { color: "#4f46e5", name: { ko: "거버넌스·위험관리", en: "Governance & risk" },
     duties: { ko: ["EU AI법 제9조 위험관리 체계", "EU AI법 제17조 품질관리 체계", "한국 AI기본법 제34조 위험관리방안"], en: ["EU AI Act Art. 9 risk management", "EU AI Act Art. 17 quality management", "Korea AI Basic Act Art. 34 risk management plan"] } },
   data:        { color: "#0891b2", name: { ko: "데이터 품질·문서화", en: "Data quality & documentation" },
@@ -203,7 +205,44 @@ window.LC_TOOLS = [
   { id: "aiid", name: "AI Incident Database", category: "monitoring", type: "directory", stages: ["plan", "operate"],
     maintainer: "Responsible AI Collaborative", license: { ko: "무료", en: "Free" }, url: "https://incidentdatabase.ai",
     desc: { ko: "실제로 발생한 AI 사고 사례를 모은 공개 데이터베이스입니다. 기획 단계의 위험 식별과 운영 중 사고 대응 체계 설계에 참고합니다.", en: "A public database of real-world AI incidents — useful for spotting risks at the planning stage and for designing incident response in operation." },
-    tags: ["incidents", "사고 사례"] }
+    tags: ["incidents", "사고 사례"] },
+  /* ── Impact assessment & risk (added) ── */
+  { id: "iso-42005", name: "ISO/IEC 42005:2025", category: "impact", type: "framework", stages: ["plan", "deploy", "operate"],
+    maintainer: "ISO/IEC JTC 1/SC 42", license: { ko: "유료 표준", en: "Paid standard" }, url: "https://www.iso.org/standard/44545.html",
+    desc: { ko: "AI 시스템이 개인, 집단, 사회에 미칠 영향을 평가하는 방법에 관한 국제 지침 표준(2025년 5월 발행)입니다. 언제·어떤 생애주기 단계에서 평가할지, 평가를 어떻게 문서화하고 위험관리·ISO/IEC 42001 경영시스템과 연결할지를 다룹니다.", en: "The international guidance standard (published May 2025) on assessing how AI systems affect individuals, groups and society. It covers when and at which lifecycle stages to assess, how to document the assessment, and how to link it to risk management and an ISO/IEC 42001 management system." },
+    tags: ["impact assessment", "영향평가", "AIIA"] },
+  { id: "iso-23894", name: "ISO/IEC 23894:2023", category: "governance", type: "framework", stages: ["plan", "data", "build", "verify", "deploy", "operate"],
+    maintainer: "ISO/IEC JTC 1/SC 42", license: { ko: "유료 표준", en: "Paid standard" }, url: "https://www.iso.org/standard/77304.html",
+    desc: { ko: "일반 위험관리 표준(ISO 31000)을 AI에 맞게 적용하는 방법을 안내하는 AI 위험관리 지침 표준입니다. 위험 식별·분석·평가·처리 과정을 AI 생애주기에 연결합니다.", en: "Guidance on applying general risk management (ISO 31000) to AI. It ties risk identification, analysis, evaluation and treatment to the AI lifecycle." },
+    tags: ["risk management", "위험관리", "ISO 31000"] },
+  { id: "huderia", name: "HUDERIA", category: "impact", type: "method", stages: ["plan", "deploy", "operate"],
+    maintainer: "Council of Europe", license: { ko: "무료 공개", en: "Free" }, url: "https://www.coe.int/en/web/artificial-intelligence/huderia-risk-and-impact-assessment-of-ai-systems",
+    desc: { ko: "유럽평의회가 AI 기본협약 이행을 돕기 위해 만든, 인권·민주주의·법치 관점의 AI 위험·영향 평가 방법론입니다. 위험 분석, 이해관계자 참여, 영향 평가, 완화 계획 단계로 구성되며 정기적 재평가를 요구합니다. 실무용 모델(COBRA)이 함께 제공됩니다.", en: "The Council of Europe's methodology for assessing AI risks and impacts on human rights, democracy and the rule of law, built to support its AI Convention. It runs through risk analysis, stakeholder engagement, impact assessment and a mitigation plan, with regular reassessment. A practical model (COBRA) comes with it." },
+    tags: ["human rights", "인권영향평가", "FRIA"] },
+  { id: "canada-aia", name: "Algorithmic Impact Assessment (Canada)", category: "impact", type: "method", stages: ["plan", "deploy"],
+    maintainer: "Treasury Board of Canada Secretariat", license: { ko: "무료 공개(오픈 데이터)", en: "Free (open data)" }, url: "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/algorithmic-impact-assessment.html",
+    desc: { ko: "캐나다 연방기관이 자동화된 의사결정 시스템을 도입하기 전 반드시 작성하는 영향평가 설문 도구입니다. 시스템 설계, 알고리즘, 결정 유형, 영향, 데이터에 대한 답변으로 영향 등급을 산출하고, 등급에 따라 요구사항이 달라집니다. 공개 설문이라 다른 기관의 영향평가 설계에 참고하기 좋습니다.", en: "The questionnaire Canadian federal bodies must complete before putting an automated decision system into production. Answers on design, algorithm, decision type, impact and data produce an impact level that sets the requirements. Because it is public, it is a useful model for designing your own impact assessment." },
+    tags: ["questionnaire", "공공", "public sector"] },
+  { id: "eu-fria-template", name: "EU FRIA template (draft)", category: "impact", type: "method", stages: ["plan", "deploy"],
+    maintainer: "European Commission AI Office", license: { ko: "무료 공개(초안)", en: "Free (draft)" }, url: "https://www.matheson.com/insights/european-commission-published-draft-fria-template-under-the-eu-ai-act/",
+    desc: { ko: "EU AI법 제27조의 기본권 영향평가(FRIA)를 위한 AI 사무국의 공식 템플릿 초안입니다. 2026년 11월 16일 공개 의견수렴이 시작되었으며, 영향받는 사람과 집단, 위해 위험, 인간 감독, 대응 조치를 질문지 형식으로 정리합니다. GDPR 개인정보 영향평가(DPIA)와 연계할 수 있습니다.", en: "The AI Office's draft official template for the fundamental rights impact assessment (FRIA) under Article 27 of the EU AI Act, opened for consultation on 16 November 2026. Its questionnaire covers affected people and groups, risks of harm, human oversight and mitigation, and can cross-refer to a GDPR DPIA." },
+    tags: ["FRIA", "기본권", "Article 27"] },
+  { id: "kr-ia-guideline", name: "인공지능 영향평가 가이드라인", category: "impact", type: "framework", stages: ["plan", "deploy"],
+    maintainer: "과학기술정보통신부", license: { ko: "무료 공개", en: "Free" }, url: "https://www.lawtimes.co.kr/news/217123",
+    desc: { ko: "AI기본법 시행과 함께 과기정통부가 발표한 5종 가이드라인 중 하나로, 고영향 AI가 사람의 기본권에 미치는 영향을 평가하는 방법을 안내합니다. 법 제35조는 고영향 AI 사업자에게 사전 영향평가를 받도록 노력할 의무를 둡니다.", en: "One of five guidelines MSIT published alongside Korea's AI Basic Act, explaining how to assess a high-impact AI system's effect on fundamental rights. Article 35 of the Act asks high-impact AI operators to make efforts to obtain an impact assessment in advance." },
+    tags: ["Korea", "한국", "기본권"] },
+  { id: "mit-ai-risk-repo", name: "MIT AI Risk Repository", category: "governance", type: "directory", stages: ["plan", "operate"],
+    maintainer: "MIT AI Risk Initiative", license: { ko: "CC BY 4.0", en: "CC BY 4.0" }, url: "https://airisk.mit.edu",
+    desc: { ko: "공개된 수십 개 위험 프레임워크에서 뽑은 1,600개 이상의 AI 위험을 원인과 영역별로 분류한 공개 데이터베이스입니다. 영향평가나 위험관리를 시작할 때 놓친 위험이 없는지 점검하는 체크리스트로 쓰기 좋습니다.", en: "A public database of more than 1,600 AI risks drawn from dozens of published frameworks, classified by cause and domain. A good checklist for spotting missed risks when starting an impact assessment or risk register." },
+    tags: ["risk taxonomy", "위험 목록"] },
+  { id: "ailuminate", name: "AILuminate", category: "evaluation", type: "framework", stages: ["verify"],
+    maintainer: "MLCommons", license: { ko: "벤치마크(연습 프롬프트 공개)", en: "Benchmark (public practice prompts)" }, url: "https://mlcommons.org/benchmarks/ailuminate/",
+    desc: { ko: "범용 챗봇의 안전성을 12개 위해 범주로 평가하는 업계 표준형 벤치마크입니다. 언어별로 수만 개의 시험 프롬프트를 쓰며, 탈옥 저항성을 측정하는 벤치마크도 함께 개발되고 있습니다.", en: "An industry-standard-style benchmark that grades general-purpose chat systems' safety across 12 hazard categories, using tens of thousands of test prompts per language. A companion benchmark measuring jailbreak resistance is in development." },
+    tags: ["safety benchmark", "안전성 평가"] },
+  { id: "aequitas", name: "Aequitas", category: "fairness", type: "oss", stages: ["build", "verify"],
+    maintainer: "University of Chicago DSSG", license: { ko: "MIT", en: "MIT" }, url: "https://github.com/dssg/aequitas",
+    desc: { ko: "데이터 과학자와 정책 담당자가 모델의 집단별 편향을 감사(audit)할 수 있도록 만든 도구입니다. 편향 감사 보고서와 함께, 전처리·학습 중·후처리 단계의 편향 완화 실험 기능(Aequitas Flow)을 제공합니다.", en: "A bias-audit toolkit built for data scientists and policymakers to check models for group disparities. Alongside audit reports, Aequitas Flow lets you experiment with pre-, in- and post-processing bias mitigation." },
+    tags: ["bias audit", "편향 감사"] }
 ];
 
 // ISO/IEC 5338:2023 layer — life cycle stages (from ISO/IEC 22989, used in ISO/IEC 5338) and related processes.
@@ -230,10 +269,66 @@ window.ISO_STAGES = [
     desc: { ko: "데이터·환경 변화에 따른 성능 저하(드리프트)를 계속 확인하고 재학습 필요성을 판단하는 단계. 전통적 소프트웨어에 없는 AI 특화 단계입니다.", en: "Keep checking for performance decay as data and conditions shift, and decide when retraining is needed. An AI-specific stage with no equivalent in traditional software." },
     processes: { ko: ["지속적 확인 (AI 특화)", "재학습 관련 활동"], en: ["Continuous validation (AI-specific)", "Retraining-related activities"] },
     aiSpecific: true },
-  { id: "reeval", name: { ko: "재평가", en: "Re-evaluation" }, from: [], rule: ["governance", "evaluation", "monitoring"],
+  { id: "reeval", name: { ko: "재평가", en: "Re-evaluation" }, from: [], rule: ["governance", "evaluation", "monitoring", "impact"],
     desc: { ko: "운영 결과와 환경 변화를 바탕으로 목적·위험·요구사항을 다시 평가하는 단계", en: "Reassess objectives, risks and requirements in light of operating results and changes" },
     processes: { ko: ["의사결정 관리", "위험 관리", "확인(밸리데이션)"], en: ["Decision management", "Risk management", "Validation"] } },
   { id: "retirement", name: { ko: "폐기", en: "Retirement" }, from: [], rule: ["governance", "mlops"],
     desc: { ko: "시스템을 중단하고 모델·데이터·기록을 정리·보관하거나 폐기하는 단계", en: "Shut the system down and archive or dispose of models, data and records" },
     processes: { ko: ["폐기(디스포절)", "정보 관리"], en: ["Disposal", "Information management"] } }
 ];
+
+// Trustworthiness focus layer — dimensions, why they matter, related rules, key questions.
+window.TRUST_DIMS = [
+  { id: "impact", icon: "⚖", color: "#be185d", name: { ko: "영향평가", en: "Impact assessment" },
+    what: { ko: "AI 시스템이 개인·집단·사회, 특히 기본권에 어떤 영향을 줄 수 있는지 미리 확인하고 기록하는 활동입니다. 위험관리가 '조직에 대한 위험'을 본다면, 영향평가는 '영향받는 사람'의 관점에서 봅니다.", en: "Checking and recording in advance how an AI system could affect individuals, groups and society — especially fundamental rights. Where risk management looks at risk to the organisation, impact assessment looks from the side of the people affected." },
+    rules: { ko: ["EU AI법 제27조: 특정 고위험 AI 배포자의 기본권 영향평가(FRIA) — 2027년 12월 2일부터", "한국 AI기본법 제35조: 고영향 AI 이용사업자의 사전 영향평가 노력 의무", "유럽평의회 AI 기본협약: 위험·영향 평가(HUDERIA로 지원)", "캐나다 자동화 의사결정 지침: 연방기관 알고리즘 영향평가 의무"], en: ["EU AI Act Art. 27: fundamental rights impact assessment (FRIA) for certain high-risk deployers — from 2 Dec 2027", "Korea AI Basic Act Art. 35: high-impact AI deployers should make efforts to assess impact in advance", "Council of Europe AI Convention: risk and impact assessment (supported by HUDERIA)", "Canada Directive on Automated Decision-Making: mandatory algorithmic impact assessment for federal bodies"] },
+    questions: { ko: ["누가 이 시스템의 영향을 받는가? 취약계층이 포함되는가?", "어떤 기본권(차별 금지, 프라이버시, 표현의 자유 등)이 영향을 받을 수 있는가?", "영향받는 사람이 결과에 이의를 제기할 수 있는가?", "용도·데이터·법적 환경이 바뀌면 언제 다시 평가하는가?"], en: ["Who is affected by this system, and are vulnerable groups among them?", "Which fundamental rights — non-discrimination, privacy, free expression — could be affected?", "Can affected people contest the outcome?", "When will you reassess if the use, data or legal context changes?"] } },
+  { id: "risk", icon: "◬", color: "#4f46e5", name: { ko: "위험관리", en: "Risk management" },
+    what: { ko: "AI 생애주기 전반에서 위험을 식별·분석·평가하고, 대응 조치를 정해 지속적으로 관리하는 체계입니다.", en: "A system for identifying, analysing, evaluating and treating AI risks across the whole lifecycle, and keeping them under review." },
+    rules: { ko: ["EU AI법 제9조: 고위험 AI 위험관리 체계", "한국 AI기본법 제34조: 고영향 AI 위험관리방안 수립·운영", "캘리포니아 SB 53·뉴욕 RAISE법: 프런티어 AI 위험 프레임워크 공개"], en: ["EU AI Act Art. 9: risk management system for high-risk AI", "Korea AI Basic Act Art. 34: risk management plan for high-impact AI", "California SB 53 and New York RAISE Act: published frontier-AI risk frameworks"] },
+    questions: { ko: ["위험 목록(레지스터)이 있고 담당자가 정해져 있는가?", "위험 허용 기준(무엇까지 괜찮은가)이 정의되어 있는가?", "배포 후에도 위험을 다시 평가하는 주기가 있는가?"], en: ["Is there a risk register with named owners?", "Is your risk tolerance — what is acceptable — defined?", "Is there a cycle for re-assessing risk after deployment?"] } },
+  { id: "bias", icon: "⚖︎", color: "#db2777", name: { ko: "데이터·모델 편향", en: "Data & model bias" },
+    what: { ko: "학습 데이터의 대표성 부족이나 모델의 집단별 성능 차이로 특정 집단이 불리한 결과를 받지 않도록 점검하고 완화하는 활동입니다.", en: "Checking for and reducing unfair outcomes caused by unrepresentative training data or performance gaps between groups." },
+    rules: { ko: ["EU AI법 제10조: 학습 데이터의 편향 점검·완화", "한국 AI기본법 제34조: 이용자 보호 방안", "콜로라도 ADMT법: 차별금지법을 자동화 의사결정에 적용 (2027.1.1.)", "뉴욕시 지방법 144호: 채용 AI 편향 감사"], en: ["EU AI Act Art. 10: examining and mitigating bias in training data", "Korea AI Basic Act Art. 34: user protection measures", "Colorado ADMT Act: anti-discrimination law applied to automated decisions (1 Jan 2027)", "New York City Local Law 144: bias audits for hiring tools"] },
+    questions: { ko: ["학습 데이터가 실제 이용 집단을 대표하는가?", "어떤 공정성 지표를 기준으로 삼을지 정했는가?", "집단별 성능 차이가 허용 범위를 넘으면 어떻게 하는가?"], en: ["Does the training data represent the people the system will serve?", "Have you chosen which fairness metric to use?", "What happens if the gap between groups exceeds your threshold?"] } },
+  { id: "transparency", icon: "◐", color: "#7c3aed", name: { ko: "투명성·설명가능성", en: "Transparency & explainability" },
+    what: { ko: "AI 사용 사실을 알리고, 결과와 그 근거를 이해할 수 있게 설명하며, AI가 만든 콘텐츠를 표시하는 활동입니다.", en: "Telling people when AI is used, explaining outputs and their basis in a way people can follow, and labelling AI-generated content." },
+    rules: { ko: ["EU AI법 제13조(배포자 정보 제공), 제50조(AI 생성물 표시), 제86조(설명을 받을 권리)", "한국 AI기본법 제31조(고지·표시), 제34조(결과·주요 기준 설명)", "중국·인도 AI 생성 콘텐츠 표시 규정"], en: ["EU AI Act Art. 13 (information to deployers), Art. 50 (labelling AI content), Art. 86 (right to explanation)", "Korea AI Basic Act Art. 31 (notice and labelling), Art. 34 (explaining outputs and key criteria)", "China and India AI-content labelling rules"] },
+    questions: { ko: ["이용자가 AI와 상호작용한다는 사실을 알고 있는가?", "개별 결정의 주요 근거를 비전문가에게 설명할 수 있는가?", "AI 생성 콘텐츠에 보이는 표시와 기계판독 표시가 모두 있는가?"], en: ["Do users know they are interacting with AI?", "Can you explain the main reasons for an individual decision to a non-expert?", "Does AI-generated content carry both visible and machine-readable labels?"] } },
+  { id: "reliability", icon: "✓", color: "#2563eb", name: { ko: "신뢰성·성능", en: "Reliability & performance" },
+    what: { ko: "의도한 조건에서 일관되게 정확한 결과를 내는지 검증하고, 운영 중 성능 저하(드리프트)를 감시하는 활동입니다.", en: "Verifying that the system gives consistently accurate results under intended conditions, and watching for performance decay (drift) in operation." },
+    rules: { ko: ["EU AI법 제15조: 정확성 수준 선언과 유지", "EU AI법 제72조: 시판 후 모니터링", "한국 AI기본법 제34조: 안전성·신뢰성 확보 조치 문서화"], en: ["EU AI Act Art. 15: declaring and maintaining accuracy", "EU AI Act Art. 72: post-market monitoring", "Korea AI Basic Act Art. 34: documenting safety and reliability measures"] },
+    questions: { ko: ["성능 목표와 측정 방법이 정해져 있는가?", "실제 운영 데이터가 학습 데이터와 달라지면 알 수 있는가?", "재학습이나 롤백 기준이 있는가?"], en: ["Are performance targets and how you measure them defined?", "Would you notice if live data drifted from training data?", "Are there criteria for retraining or rolling back?"] } },
+  { id: "robustness", icon: "⛨", color: "#ea580c", name: { ko: "견고성·보안", en: "Robustness & security" },
+    what: { ko: "오류, 예상 밖 입력, 적대적 공격(회피, 데이터 오염, 프롬프트 인젝션 등)에도 시스템이 버티도록 시험하고 방어하는 활동입니다.", en: "Testing and defending the system against errors, unexpected inputs and attacks such as evasion, data poisoning and prompt injection." },
+    rules: { ko: ["EU AI법 제15조: 견고성·사이버보안", "EU AI법 제55조: 시스템적 위험 GPAI의 적대적 시험", "한국 AI기본법 제32조: 안전성 확보 의무"], en: ["EU AI Act Art. 15: robustness and cybersecurity", "EU AI Act Art. 55: adversarial testing for systemic-risk GPAI", "Korea AI Basic Act Art. 32: safety duties"] },
+    questions: { ko: ["적대적 공격 시나리오로 시험했는가?", "LLM이라면 프롬프트 인젝션과 데이터 유출을 점검했는가?", "모델·데이터 공급망의 보안을 확인했는가?"], en: ["Have you tested against adversarial attack scenarios?", "For LLMs, have you checked prompt injection and data leakage?", "Have you checked the security of your model and data supply chain?"] } },
+  { id: "safety", icon: "⛑", color: "#dc2626", name: { ko: "안전성(유해 출력·오남용)", en: "Safety (harmful output & misuse)" },
+    what: { ko: "AI가 유해한 콘텐츠를 만들거나 위험한 용도로 악용되지 않도록 시험하고, 운영 중 안전장치(가드레일)를 두는 활동입니다.", en: "Testing that AI doesn't produce harmful content or get misused for dangerous purposes, and putting runtime safeguards (guardrails) in place." },
+    rules: { ko: ["EU AI법 제5조(금지 관행), 제55조(시스템적 위험 GPAI 평가)", "한국 AI기본법 제32조: 일정 연산량 이상 AI의 안전성 확보", "캘리포니아 SB 53·뉴욕 RAISE법: 중대 안전사고 보고"], en: ["EU AI Act Art. 5 (prohibited practices), Art. 55 (systemic-risk GPAI evaluation)", "Korea AI Basic Act Art. 32: safety for AI above a compute threshold", "California SB 53 and New York RAISE Act: critical safety incident reporting"] },
+    questions: { ko: ["어떤 위해 범주를 시험했고, 결과 기준은 무엇인가?", "레드티밍을 외부 시각으로 수행했는가?", "운영 중 유해 출력을 차단·기록하는 장치가 있는가?"], en: ["Which harm categories did you test, and against what pass criteria?", "Did red teaming include an outside perspective?", "Is there a runtime mechanism to block and log harmful output?"] } },
+  { id: "privacy", icon: "◍", color: "#059669", name: { ko: "프라이버시", en: "Privacy" },
+    what: { ko: "학습과 운영 과정에서 개인정보를 최소화하고 보호하며, 모델을 통한 개인정보 유출을 막는 활동입니다.", en: "Minimising and protecting personal data during training and operation, and preventing personal data from leaking through the model." },
+    rules: { ko: ["GDPR·개인정보보호법(데이터 보호 영향평가 포함)", "EU AI법 제10조: 편향 탐지를 위한 개인정보 처리 시 보호조치"], en: ["GDPR and Korea PIPA (including data protection impact assessments)", "EU AI Act Art. 10: safeguards when processing personal data to detect bias"] },
+    questions: { ko: ["학습 데이터에서 개인정보를 탐지·가명처리했는가?", "모델이 학습 데이터 속 개인정보를 그대로 내뱉을 수 있는가?", "DPIA와 AI 영향평가를 연계했는가?"], en: ["Did you detect and pseudonymise personal data in training sets?", "Could the model regurgitate personal data from training?", "Is your DPIA linked to your AI impact assessment?"] } },
+  { id: "oversight", icon: "☉", color: "#64748b", name: { ko: "인간 감독·책임성", en: "Human oversight & accountability" },
+    what: { ko: "사람이 AI의 작동을 이해·개입·중단할 수 있게 하고, 누가 무엇을 결정했는지 기록·문서로 추적할 수 있게 하는 활동입니다.", en: "Making sure people can understand, intervene in and stop the AI, and that records and documentation show who decided what." },
+    rules: { ko: ["EU AI법 제14조(인간 감독), 제12조(자동 기록), 제11조(기술 문서), 제26조(배포자 의무)", "한국 AI기본법 제34조: 사람의 관리·감독, 안전·신뢰 문서 작성·보관"], en: ["EU AI Act Art. 14 (human oversight), Art. 12 (logging), Art. 11 (technical documentation), Art. 26 (deployer duties)", "Korea AI Basic Act Art. 34: human oversight; keeping safety and trust records"] },
+    questions: { ko: ["누가, 언제, 어떤 기준으로 AI 결과에 개입하거나 중단하는가?", "결정과 모델 버전이 추적 가능하게 기록되는가?", "사고 발생 시 보고·대응 절차가 있는가?"], en: ["Who intervenes or stops the AI, when, and on what criteria?", "Are decisions and model versions recorded so they can be traced?", "Is there a procedure for reporting and handling incidents?"] } }
+];
+
+// Which trust dimensions each tool supports (this site's own classification).
+window.TRUST_MAP = {
+  "nist-ai-rmf": ["risk", "impact", "oversight"], "iso-42001": ["risk", "oversight", "impact"], "tta-guidebook": ["risk", "reliability", "transparency", "bias"],
+  "ai-verify": ["risk", "transparency", "bias", "robustness"], "oecd-catalogue": ["risk"], "datasheets": ["transparency", "bias", "oversight"],
+  "data-cards": ["transparency", "bias"], "great-expectations": ["reliability"], "cleanlab": ["reliability", "bias"], "presidio": ["privacy"],
+  "fairlearn": ["bias"], "aif360": ["bias"], "opacus": ["privacy"], "interpretml": ["transparency"], "mlflow": ["oversight", "reliability"],
+  "shap": ["transparency"], "captum": ["transparency"], "rai-toolbox": ["transparency", "bias", "reliability"], "art": ["robustness"],
+  "inspect": ["safety", "reliability"], "lm-eval-harness": ["reliability"], "helm": ["reliability", "safety", "bias"], "garak": ["safety", "robustness"],
+  "pyrit": ["safety", "robustness"], "promptfoo": ["safety", "robustness", "reliability"], "giskard": ["reliability", "safety", "robustness"],
+  "nemo-guardrails": ["safety"], "guardrails-ai": ["safety", "privacy"], "llama-guard": ["safety"], "model-cards": ["transparency", "oversight"],
+  "c2pa": ["transparency"], "synthid": ["transparency"], "evidently": ["reliability"], "nannyml": ["reliability"], "phoenix": ["reliability", "oversight"],
+  "langfuse": ["reliability", "oversight"], "aiid": ["risk", "impact", "safety"], "iso-42005": ["impact"], "iso-23894": ["risk"],
+  "huderia": ["impact", "risk"], "canada-aia": ["impact"], "eu-fria-template": ["impact"], "kr-ia-guideline": ["impact"],
+  "mit-ai-risk-repo": ["risk", "impact"], "ailuminate": ["safety", "reliability"], "aequitas": ["bias"]
+};

@@ -9,13 +9,22 @@
   var BY_ID = {};
   TOOLS.forEach(function (t) { BY_ID[t.id] = t; });
   var CAT_KEYS = Object.keys(CATS);
+  var DIMS = window.TRUST_DIMS || [];
+  var TMAP = window.TRUST_MAP || {};
+  var DIM_BY = {}; DIMS.forEach(function (d) { DIM_BY[d.id] = d; });
+  function dimsOf(x) { return TMAP[x.id] || []; }
+  function dimChip(id, on) { var d = DIM_BY[id]; return '<a class="dchip' + (on ? " on" : "") + '" style="--c:' + d.color + '" href="#/trust/' + id + '">' + d.icon + " " + esc(L(d.name)) + "</a>"; }
   var ISO_ICON = { inception: "◎", design: "⚙", vv: "✓", deployment: "⇪", operation: "◉", contval: "↻", reeval: "⟲", retirement: "⏏" };
   var TYPES = ["oss", "framework", "method", "directory"];
 
   var T = {
     ko: {
       brand: "AI 라이프사이클 도구 트래커",
-      navHome: "홈", navTools: "도구 목록", navMap: "규제 대응 지도",
+      navHome: "홈", navTools: "도구 목록", navMap: "규제 대응 지도", navTrust: "신뢰성 관점",
+      trustTitle: "신뢰성 관점으로 찾기", trustSub: "영향평가, 위험관리, 편향, 안전성처럼 지금 필요한 신뢰성 과제에서 출발해 도구를 찾아보세요.",
+      trustHead: "신뢰할 수 있는 AI의 핵심 과제", trustHeadSub: "과제를 고르면 의미, 관련 규제, 점검 질문, 쓸 수 있는 도구를 한 번에 보여 줍니다.",
+      tWhat: "무엇인가", tRules: "관련 규제·기준", tQuestions: "스스로 점검할 질문", tWhere: "생애주기에서 어디에 쓰이나", tTools: "이 과제에 쓸 수 있는 도구",
+      fDim: "신뢰성", dimsOfTool: "도움이 되는 신뢰성 과제", trustNote: "도구와 과제의 연결은 이 사이트의 분류입니다.",
       eyebrow: "신뢰할 수 있는 AI 도구", heroA: "AI 생애주기 단계마다", heroB: "쓸 수 있는 도구를 한눈에",
       lead: "기획부터 운영까지, 각 단계에서 위험관리·공정성·설명가능성·보안·모니터링에 쓸 수 있는 도구를 모았습니다. 각 도구가 어떤 규제 의무에 도움이 되는지도 함께 보여 줍니다.",
       ctaTools: "도구 둘러보기", ctaMap: "규제 대응 지도",
@@ -48,7 +57,11 @@
     },
     en: {
       brand: "AI Lifecycle Toolkit",
-      navHome: "Home", navTools: "Tools", navMap: "Compliance map",
+      navHome: "Home", navTools: "Tools", navMap: "Compliance map", navTrust: "Trust focus",
+      trustTitle: "Start from a trust need", trustSub: "Begin with the trustworthiness task in front of you — impact assessment, risk management, bias, safety — and find the tools for it.",
+      trustHead: "Core trustworthy-AI tasks", trustHeadSub: "Pick a task to see what it means, the rules behind it, questions to check, and the tools that help.",
+      tWhat: "What it is", tRules: "Related rules and standards", tQuestions: "Questions to ask yourself", tWhere: "Where it sits in the lifecycle", tTools: "Tools for this task",
+      fDim: "Trust need", dimsOfTool: "Trust tasks it supports", trustNote: "Linking tools to tasks is this site's own classification.",
       eyebrow: "Trustworthy AI tools", heroA: "The right tool for", heroB: "every stage of the AI lifecycle",
       lead: "Tools for risk management, fairness, explainability, security and monitoring — from planning to operation — with the regulatory duties each one helps you meet.",
       ctaTools: "Browse tools", ctaMap: "Compliance map",
@@ -87,7 +100,7 @@
     if (saved === "ko" || saved === "en") lang = saved;
     else if ((navigator.language || "").indexOf("ko") !== 0) lang = "en";
   } catch (e) {}
-  var state = { stage: "all", cat: "all", type: "all", q: "", homeStage: "plan", lens: "oecd" };
+  var state = { stage: "all", cat: "all", type: "all", dim: "all", q: "", homeStage: "plan", lens: "oecd" };
   try { if (localStorage.getItem("toolkit-lens") === "iso") state.lens = "iso"; } catch (e) {}
   function setLens(l) {
     state.lens = l; STAGES = l === "iso" ? ISO : OECD;
@@ -167,6 +180,12 @@
     h += '</div>' + (state.lens === "oecd" ? '<div class="govern"><b>' + esc(tt.govern) + "</b>" + gov.map(function (x) { return '<a href="#/tool/' + x.id + '">' + esc(x.name) + "</a>"; }).join(" · ") + "</div>" : "") +
       '<div class="card stage-panel" id="stage-panel"></div></section>';
 
+    h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.trustHead) + "</h2><p>" + esc(tt.trustHeadSub) + '</p></div><a href="#/trust/impact">' + esc(tt.navTrust) + ' →</a></div><div class="dims">';
+    DIMS.forEach(function (d) {
+      var n = TOOLS.filter(function (x) { return dimsOf(x).indexOf(d.id) >= 0; }).length;
+      h += '<a class="card dim" style="--c:' + d.color + '" href="#/trust/' + d.id + '"><span class="di">' + d.icon + "</span><b>" + esc(L(d.name)) + "</b><span>" + esc(tt.nTools(n)) + "</span></a>";
+    });
+    h += "</div></section>";
     h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.byCat) + "</h2><p>" + esc(tt.byCatSub) + '</p></div><a href="#/map">' + esc(tt.navMap) + ' →</a></div><div class="cats">';
     CAT_KEYS.forEach(function (c) {
       var n = TOOLS.filter(function (x) { return x.category === c; }).length;
@@ -198,9 +217,11 @@
     var tt = t();
     if (params.stage) state.stage = params.stage;
     if (params.cat) state.cat = params.cat;
+    if (params.dim) state.dim = params.dim;
     var h = '<section class="page-head"><div class="wrap"><h1>' + esc(tt.allTitle) + "</h1><p>" + esc(tt.allSub) + "</p></div></section>" +
       '<div class="wrap"><div class="filters"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" autocomplete="off" placeholder="' + esc(tt.search) + '" value="' + esc(state.q) + '"></div>' +
       lensToggle() + chipRow(tt.fStage, "stage", STAGES.map(function (s) { return s.id; }), stageName, state.stage) +
+      chipRow(tt.fDim, "dim", DIMS.map(function (d) { return d.id; }), function (d) { return L(DIM_BY[d].name); }, state.dim) +
       chipRow(tt.fCat, "cat", CAT_KEYS, function (c) { return L(CATS[c].name); }, state.cat) +
       chipRow(tt.fType, "type", TYPES, function (x) { return tt.type[x]; }, state.type) +
       '</div><p class="count" id="count"></p><div class="grid" id="grid"></div></div>';
@@ -211,6 +232,7 @@
           if (state.stage !== "all" && stagesOf(x).indexOf(state.stage) < 0) return false;
           if (state.cat !== "all" && x.category !== state.cat) return false;
           if (state.type !== "all" && x.type !== state.type) return false;
+          if (state.dim !== "all" && dimsOf(x).indexOf(state.dim) < 0) return false;
           if (!s) return true;
           return [x.name, x.maintainer, x.desc.ko, x.desc.en, (x.tags || []).join(" "), CATS[x.category].name.ko, CATS[x.category].name.en].join(" ").toLowerCase().indexOf(s) >= 0;
         });
@@ -252,8 +274,9 @@
     h += '<section><h2><span class="num">03</span>' + esc(tt.duties) + '</h2><ul class="duties">' +
       (c.duties[lang] || []).map(function (d) { return '<li style="border-left-color:' + c.color + '">' + esc(d) + "</li>"; }).join("") +
       '</ul><p class="muted small" style="margin-top:10px">' + esc(tt.dutiesNote) + "</p></section>";
+    h += '<section><h2><span class="num">04</span>' + esc(tt.dimsOfTool) + '</h2><div class="dchips">' + dimsOf(x).map(function (d) { return dimChip(d, true); }).join("") + '</div><p class="muted small" style="margin-top:8px">' + esc(tt.trustNote) + "</p></section>";
     var rel = TOOLS.filter(function (y) { return y.category === x.category && y.id !== x.id; });
-    if (rel.length) h += '<section><h2><span class="num">04</span>' + esc(tt.related) + '</h2><div class="grid">' + rel.map(toolCard).join("") + "</div></section>";
+    if (rel.length) h += '<section><h2><span class="num">05</span>' + esc(tt.related) + '</h2><div class="grid">' + rel.map(toolCard).join("") + "</div></section>";
     h += "</article>";
     h += '<aside class="card facts"><dl><dt>' + esc(tt.category) + "</dt><dd>" + esc(L(c.name)) + "</dd><dt>" + esc(tt.fType) + "</dt><dd>" + esc(tt.type[x.type]) +
       "</dd><dt>" + esc(tt.maintainer) + "</dt><dd>" + esc(x.maintainer) + "</dd><dt>" + esc(tt.license) + "</dt><dd>" + esc(L(x.license)) +
@@ -296,6 +319,33 @@
     return { html: h, after: bindLens };
   }
 
+  function pageTrust(id) {
+    var tt = t(), d = DIM_BY[id] || DIMS[0];
+    var list = TOOLS.filter(function (x) { return dimsOf(x).indexOf(d.id) >= 0; });
+    var h = '<section class="page-head trust-head" style="--c:' + d.color + '"><div class="wrap"><h1>' + esc(tt.trustTitle) + "</h1><p>" + esc(tt.trustSub) + '</p><div class="dchips" style="margin-top:18px">' +
+      DIMS.map(function (x) { return dimChip(x.id, x.id === d.id); }).join("") + "</div></div></section>";
+    h += '<div class="wrap"><div class="detail"><article class="article">';
+    h += '<section><h2 style="font-size:28px"><span class="bigicon" style="color:' + d.color + '">' + d.icon + "</span>" + esc(L(d.name)) + "</h2></section>";
+    h += '<section><h2><span class="num">01</span>' + esc(tt.tWhat) + '</h2><p class="lede">' + esc(L(d.what)) + "</p></section>";
+    h += '<section><h2><span class="num">02</span>' + esc(tt.tRules) + '</h2><ul class="duties">' + (d.rules[lang] || []).map(function (r) { return '<li style="border-left-color:' + d.color + '">' + esc(r) + "</li>"; }).join("") + "</ul></section>";
+    h += '<section><h2><span class="num">03</span>' + esc(tt.tQuestions) + '</h2><ol class="oblig">' + (d.questions[lang] || []).map(function (q, i) { return '<li><b style="background:' + d.color + '">' + (i + 1) + "</b><span>" + esc(q) + "</span></li>"; }).join("") + "</ol></section>";
+    // lifecycle heat
+    var max = 1, counts = STAGES.map(function (s) { var n = list.filter(function (x) { return stagesOf(x).indexOf(s.id) >= 0; }).length; if (n > max) max = n; return n; });
+    h += '<section><h2><span class="num">04</span>' + esc(tt.tWhere) + "</h2>" + lensToggle() + '<div class="heat' + (STAGES.length > 6 ? " heat-8" : "") + '">' + STAGES.map(function (s, i) {
+      var a = counts[i] / max;
+      return '<div style="background:color-mix(in srgb,' + d.color + " " + Math.round(8 + a * 70) + '%,var(--card))' + (a > 0.55 ? ";color:#fff" : "") + '"><b>' + counts[i] + "</b><span>" + esc(L(s.name)) + "</span></div>";
+    }).join("") + "</div></section>";
+    h += '<section><h2><span class="num">05</span>' + esc(tt.tTools) + ' <span class="muted" style="font-size:15px;font-weight:600">' + esc(tt.nTools(list.length)) + '</span></h2><div class="grid">' + list.map(toolCard).join("") +
+      '</div><p class="muted small" style="margin-top:10px">' + esc(tt.trustNote) + "</p></section>";
+    h += "</article>";
+    // side: other dims
+    h += '<aside class="card facts"><dl>' + DIMS.map(function (x) {
+      var n = TOOLS.filter(function (y) { return dimsOf(y).indexOf(x.id) >= 0; }).length;
+      return '<dt style="margin-top:10px"><a href="#/trust/' + x.id + '" style="text-decoration:none;color:' + (x.id === d.id ? x.color : "inherit") + '">' + x.icon + " " + esc(L(x.name)) + "</a></dt><dd class=\"muted small\" style=\"font-weight:500\">" + esc(tt.nTools(n)) + "</dd>";
+    }).join("") + "</dl><div style='height:14px'></div></aside></div></div>";
+    return { html: h, after: bindLens };
+  }
+
   /* ---------- router ---------- */
   function parseHash() {
     var raw = (location.hash || "#/").slice(1), parts = raw.split("?"), params = {};
@@ -311,6 +361,7 @@
     if (r.path === "/tools") { out = pageTools(r.params); name = "tools"; }
     else if ((m = r.path.match(/^\/tool\/(.+)$/))) { out = pageTool(m[1]); name = "tools"; if (BY_ID[m[1]]) document.title = BY_ID[m[1]].name + " · " + tt.brand; }
     else if (r.path === "/map") { out = pageMap(); name = "map"; }
+    else if ((m = r.path.match(/^\/trust(?:\/(.+))?$/))) { out = pageTrust(m[1]); name = "trust"; }
     else { out = pageHome(); }
     document.querySelectorAll("#nav-links a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-route") === name); });
     if (typeof out === "string") app.innerHTML = '<div class="fade">' + out + "</div>";
