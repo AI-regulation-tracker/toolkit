@@ -205,3 +205,35 @@ window.LC_TOOLS = [
     desc: { ko: "실제로 발생한 AI 사고 사례를 모은 공개 데이터베이스입니다. 기획 단계의 위험 식별과 운영 중 사고 대응 체계 설계에 참고합니다.", en: "A public database of real-world AI incidents — useful for spotting risks at the planning stage and for designing incident response in operation." },
     tags: ["incidents", "사고 사례"] }
 ];
+
+// ISO/IEC 5338:2023 layer — life cycle stages (from ISO/IEC 22989, used in ISO/IEC 5338) and related processes.
+// "from": which OECD stages feed this stage. "rule": extra tools pulled in by category.
+// The stage-to-tool mapping is this site's own interpretation, not part of the standard.
+window.ISO_STAGES = [
+  { id: "inception", name: { ko: "착수", en: "Inception" }, from: ["plan"],
+    desc: { ko: "필요성과 목적, 이해관계자 요구, 타당성과 위험을 검토하고 AI를 쓸지 결정하는 단계", en: "Establish the need, objectives, stakeholder requirements, feasibility and risks, and decide whether AI is the right approach" },
+    processes: { ko: ["사업·임무 분석", "이해관계자 요구사항 정의", "시스템 요구사항 정의", "획득·공급(협약 프로세스)"], en: ["Business or mission analysis", "Stakeholder needs and requirements definition", "System requirements definition", "Acquisition and supply (agreement processes)"] } },
+  { id: "design", name: { ko: "설계·개발", en: "Design & development" }, from: ["data", "build"],
+    desc: { ko: "데이터를 준비하고 모델을 설계·학습하며 시스템을 구현하는 단계", en: "Prepare data, design and train models, and build the system" },
+    processes: { ko: ["AI 데이터 엔지니어링 (AI 특화)", "지식 획득 (AI 특화)", "아키텍처·설계 정의", "구현·통합"], en: ["AI data engineering (AI-specific)", "Knowledge acquisition (AI-specific)", "Architecture and design definition", "Implementation and integration"] },
+    aiSpecific: true },
+  { id: "vv", name: { ko: "검증·확인", en: "Verification & validation" }, from: ["verify"],
+    desc: { ko: "시스템이 요구사항을 충족하는지(검증), 실제 목적에 맞는지(확인) 시험하는 단계", en: "Check the system meets its requirements (verification) and fits its real purpose (validation)" },
+    processes: { ko: ["검증", "확인(밸리데이션)", "시스템 분석"], en: ["Verification", "Validation", "System analysis"] } },
+  { id: "deployment", name: { ko: "배치", en: "Deployment" }, from: ["deploy"],
+    desc: { ko: "운영 환경으로 옮기고 이용자·운영자에게 넘기는 단계", en: "Move the system into its operating environment and hand it over to users and operators" },
+    processes: { ko: ["이행(트랜지션)"], en: ["Transition"] } },
+  { id: "operation", name: { ko: "운영·모니터링", en: "Operation & monitoring" }, from: ["operate"],
+    desc: { ko: "시스템을 운영하며 성능, 사고, 이용 상황을 관찰하고 유지보수하는 단계", en: "Run the system, watch performance, incidents and use, and maintain it" },
+    processes: { ko: ["운영", "유지보수"], en: ["Operation", "Maintenance"] } },
+  { id: "contval", name: { ko: "지속적 확인", en: "Continuous validation" }, from: [], xw: ["operate"], rule: ["evaluation", "monitoring"],
+    desc: { ko: "데이터·환경 변화에 따른 성능 저하(드리프트)를 계속 확인하고 재학습 필요성을 판단하는 단계. 전통적 소프트웨어에 없는 AI 특화 단계입니다.", en: "Keep checking for performance decay as data and conditions shift, and decide when retraining is needed. An AI-specific stage with no equivalent in traditional software." },
+    processes: { ko: ["지속적 확인 (AI 특화)", "재학습 관련 활동"], en: ["Continuous validation (AI-specific)", "Retraining-related activities"] },
+    aiSpecific: true },
+  { id: "reeval", name: { ko: "재평가", en: "Re-evaluation" }, from: [], rule: ["governance", "evaluation", "monitoring"],
+    desc: { ko: "운영 결과와 환경 변화를 바탕으로 목적·위험·요구사항을 다시 평가하는 단계", en: "Reassess objectives, risks and requirements in light of operating results and changes" },
+    processes: { ko: ["의사결정 관리", "위험 관리", "확인(밸리데이션)"], en: ["Decision management", "Risk management", "Validation"] } },
+  { id: "retirement", name: { ko: "폐기", en: "Retirement" }, from: [], rule: ["governance", "mlops"],
+    desc: { ko: "시스템을 중단하고 모델·데이터·기록을 정리·보관하거나 폐기하는 단계", en: "Shut the system down and archive or dispose of models, data and records" },
+    processes: { ko: ["폐기(디스포절)", "정보 관리"], en: ["Disposal", "Information management"] } }
+];
