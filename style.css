@@ -420,3 +420,53 @@ details.more .chips{margin-top:8px}
 .dl-hero{background:#0E2A33;border-left:4px solid var(--deadline)}
 .dl-hero .k{color:var(--deadline)}
 @media (max-width:760px){.links{background:#0B1324}}
+
+/* ===== Usage guides & worksheets ===== */
+.gbadge{display:inline-block;font-size:11px;font-weight:800;color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent);padding:2px 7px;border-radius:999px;margin-right:4px}
+.gtoggle-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gtoggle{font:inherit;font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid var(--brand);background:var(--card);color:var(--brand);cursor:pointer}
+.gtoggle.on{background:var(--brand);color:#fff}
+.guide .gmeta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 18px}
+@media (max-width:700px){.guide .gmeta{grid-template-columns:1fr}}
+.gmeta div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gmeta span{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.gmeta b{font-size:14px;font-weight:600;line-height:1.5}
+.guide .gh{font-size:16px;margin:22px 0 10px}
+.gbefore,.gread,.gpit{margin:0;padding-left:20px}
+.gbefore li,.gread li,.gpit li{margin:6px 0;line-height:1.65}
+.gpit li::marker{color:var(--deadline)}
+.gsteps{list-style:none;counter-reset:gs;margin:0;padding:0}
+.gsteps>li{counter-increment:gs;position:relative;padding:14px 16px 14px 56px;margin:0 0 10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.gsteps>li::before{content:counter(gs);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.gs-t{font-weight:800;font-size:15px;margin-bottom:4px}
+.gsteps p{margin:0 0 8px;color:var(--ink-2)}
+.gcode{position:relative;margin:8px 0}
+.gcode pre{margin:0;background:#0B1324;color:#E2E8F0;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.55}
+.gcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.gcopy{position:absolute;top:8px;right:8px;font:inherit;font-size:11.5px;font-weight:700;border:0;border-radius:6px;padding:4px 9px;background:rgba(255,255,255,.12);color:#E2E8F0;cursor:pointer}
+.gcopy:hover{background:rgba(255,255,255,.22)}
+.grec{font-size:13px;color:var(--ink-2);background:color-mix(in srgb,var(--brand) 7%,transparent);border-radius:8px;padding:6px 10px;margin-top:6px}
+.grec span{font-weight:800;color:var(--brand);margin-right:4px}
+.ws{margin-top:22px;padding:20px 22px;border-top:4px solid var(--brand)}
+.ws-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ws-head h3{margin:0;font-size:17px}
+.ws-btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn.ghost-d{font:inherit;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.ghost-d:hover{border-color:var(--brand);color:var(--brand)}
+.ws-f{display:block;margin:12px 0}
+.ws-f span{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.ws-f input,.ws-f textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 11px;resize:vertical}
+.ws-f input:focus,.ws-f textarea:focus{outline:2px solid color-mix(in srgb,var(--brand) 40%,transparent);border-color:var(--brand)}
+.ws-check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14px;cursor:pointer}
+.ws-check input{width:18px;height:18px;margin-top:2px;accent-color:var(--brand)}
+.gsrc{font-size:13px;color:var(--muted);margin-top:14px}
+.gsrc a{color:var(--brand)}
+@media print{
+  body.print-guide .nav,body.print-guide .links,body.print-guide .onpage,body.print-guide .totop,body.print-guide .tool-hero,body.print-guide aside.facts,body.print-guide footer,body.print-guide .article>section:not(#guide),body.print-guide .ws-btns,body.print-guide .gcopy{display:none!important}
+  body.print-guide{background:#fff;color:#000;padding:0}
+  body.print-guide .detail{display:block}
+  body.print-guide .gcode pre{background:#f3f4f6;color:#111;border:1px solid #ddd;white-space:pre-wrap}
+  body.print-guide .gsteps>li,body.print-guide .ws{break-inside:avoid}
+  body.print-guide .ws-f input,body.print-guide .ws-f textarea{border:1px solid #999;background:#fff}
+}
+@media print{body.print-guide .gsteps>li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
