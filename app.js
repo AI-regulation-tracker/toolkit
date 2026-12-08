@@ -78,6 +78,8 @@
       finderTitle: "빠른 찾기", finderStage: "지금 단계", finderNeed: "필요한 과제", finderBtn: "도구 보기", anyStage: "모든 단계", anyNeed: "모든 과제",
       moreFilters: "분야·유형 필터", showing: function (n, all) { return "전체 " + all + "개 중 " + n + "개"; }, clearAll: "모두 지우기",
       guideTitle: "사용 가이드 · 워크시트", gTime: "소요 시간", gWho: "참여자", gOut: "결과물", gBefore: "시작 전 준비", gSteps: "단계별 사용법", gRead: "결과 해석", gPitfalls: "자주 하는 실수", gWorksheet: "워크시트", gWsNote: "입력한 내용은 이 브라우저에만 저장되며 어디로도 전송되지 않습니다.", gPrint: "인쇄 / PDF 저장", gCopy: "마크다운으로 복사", gClear: "모두 지우기", gCopied: "복사했습니다", gSources: "출처", gRecord: "기록할 것", gBadge: "가이드", gOnly: "가이드 있는 도구만", gJump: "사용 가이드 보기 ↓", copyCode: "복사", gCount: function (n) { return n + "개 도구에 단계별 가이드와 워크시트가 있습니다"; }, gConfirm: "워크시트 입력 내용을 모두 지울까요?",
+      hmTitle: "어디에 도구가 있고, 어디가 비어 있나", hmSub: "신뢰성 과제 × 생애주기 단계별 도구 수입니다. 칸을 누르면 해당 도구 목록으로 이동합니다.", hmLess: "적음", hmMore: "많음", hmGap: "공백(2개 이하)", hmGaps: "가장 큰 공백", hmCell: function (a, b, n) { return a + " · " + b + ": " + n + "개 도구"; },
+      mxSub: "분야 × 단계별 도구 수입니다. 칸을 누르면 아래에 도구 이름이 나옵니다.", mxPick: "칸을 눌러 도구를 확인하세요.", covers: function (n, m) { return m + "단계 중 " + n + "단계"; },
       kNewB: "NEW", wnK: "새 소식", wnGuides: function (n, names) { return n + "개 도구에 단계별 사용 가이드·워크시트 추가 (" + names + " 등)"; }, wnTools: function (n) { return "신뢰성 도구 " + n + "개 새로 추가"; },
       drStage: "생애주기 6단계", drNeed: "신뢰성 과제 9개", drDuty: function () { return "EU · 한국 규제 의무"; }, drIso: function (n) { return "ISO/IEC 표준 " + n + "개"; },
       kGuides: "단계별 가이드가 있는 도구", kGuidesSub: "눌러서 가이드 있는 도구만 보기", kAdded: "최근 30일에 추가된 도구", kAddedSub: function (d) { return d + " 업데이트"; },
@@ -138,6 +140,8 @@
       finderTitle: "Quick finder", finderStage: "Your stage", finderNeed: "Your need", finderBtn: "Show tools", anyStage: "Any stage", anyNeed: "Any need",
       moreFilters: "Category & type filters", showing: function (n, all) { return n + " of " + all + " tools"; }, clearAll: "Clear all",
       guideTitle: "How to use · worksheet", gTime: "Time", gWho: "Who", gOut: "You'll get", gBefore: "Before you start", gSteps: "Step by step", gRead: "Reading the results", gPitfalls: "Common mistakes", gWorksheet: "Worksheet", gWsNote: "What you type is saved only in this browser and never sent anywhere.", gPrint: "Print / save as PDF", gCopy: "Copy as Markdown", gClear: "Clear all", gCopied: "Copied", gSources: "Sources", gRecord: "Record", gBadge: "Guide", gOnly: "Only tools with a guide", gJump: "Open the usage guide ↓", copyCode: "Copy", gCount: function (n) { return n + " tools have a step-by-step guide and worksheet"; }, gConfirm: "Clear everything in this worksheet?",
+      hmTitle: "Where the tools are, and where the gaps are", hmSub: "Number of tools for each trust need at each lifecycle stage. Click a cell to see those tools.", hmLess: "fewer", hmMore: "more", hmGap: "gap (2 or fewer)", hmGaps: "Biggest gaps", hmCell: function (a, b, n) { return a + " · " + b + ": " + n + (n === 1 ? " tool" : " tools"); },
+      mxSub: "Number of tools per category and stage. Click a cell to list the tools below.", mxPick: "Click a cell to see its tools.", covers: function (n, m) { return n + " of " + m + " stages"; },
       kNewB: "NEW", wnK: "What's new", wnGuides: function (n, names) { return "Step-by-step guides and worksheets for " + n + " tools (" + names + " and more)"; }, wnTools: function (n) { return n + " new trustworthy-AI tools added"; },
       drStage: "6 lifecycle stages", drNeed: "9 trust needs", drDuty: function () { return "EU & Korea duties"; }, drIso: function (n) { return n + " ISO/IEC standards"; },
       kGuides: "Tools with a step-by-step guide", kGuidesSub: "Click to show only those tools", kAdded: "Tools added in the last 30 days", kAddedSub: function (d) { return "Update of " + d; },
@@ -204,11 +208,11 @@
   function allDuties() { var n = 0; CAT_KEYS.forEach(function (c) { n += ((CATS[c].duties || {})[lang] || []).length; }); return n; }
 
   function toolCard(x) {
-    var dots = STAGES.map(function (s) { return '<i class="' + (stagesOf(x).indexOf(s.id) >= 0 ? "on" : "") + '" title="' + esc(L(s.name)) + '"></i>'; }).join("");
+    var on = 0, dots = STAGES.map(function (s, i) { var y = stagesOf(x).indexOf(s.id) >= 0; if (y) on++; return '<i class="' + (y ? "on" : "") + '" title="' + esc(L(s.name)) + '">' + (s.icon || ISO_ICON[s.id] || i + 1) + "</i>"; }).join("");
     return '<a class="card tool fade" href="#/tool/' + x.id + '"><div class="top">' + catTag(x.category) + '<span class="ttype">' + (GUIDES[x.id] ? '<span class="gbadge">✎ ' + esc(t().gBadge) + "</span> " : "") + esc(t().type[x.type]) + "</span></div>" +
       "<h3>" + esc(x.name) + newB(x.added) + '</h3><div class="by">' + esc(x.maintainer) + " · " + esc(L(x.license)) + "</div>" +
       "<p>" + esc(L(x.desc)) + "</p>" +
-      '<div class="dots">' + dots + '</div><div class="dots-lbl"><span>' + esc(stageName(STAGES[0].id)) + "</span><span>" + esc(stageName(STAGES[STAGES.length - 1].id)) + "</span></div></a>";
+      '<div class="dots">' + dots + '<span class="dots-n">' + esc(t().covers(on, STAGES.length)) + "</span></div></a>";
   }
   function chipRow(label, key, values, labelFn, current) {
     var h = '<div class="chips" data-key="' + key + '"><span class="lbl">' + esc(label) + "</span>";
@@ -238,6 +242,24 @@
     return h;
   }
 
+  var HM_R = ["#E6F6F2", "#B4E6D9", "#7FD1BC", "#3FB39A", "#0D9488", "#0B7067", "#08504A"];
+  function heat(rows, ink, cell, opts) {
+    var mx = 1; rows.forEach(function (r) { STAGES.forEach(function (st) { mx = Math.max(mx, cell(r, st).length); }); });
+    var h = '<div class="hm-wrap"><table class="hm"><thead><tr><th class="hm-c0"></th>' + STAGES.map(function (st, i) {
+      return '<th><a href="#/tools?stage=' + st.id + '" title="' + esc(L(st.name)) + '"><span class="hm-ic">' + (st.icon || ISO_ICON[st.id] || i + 1) + '</span><span class="hm-sn">' + esc(L(st.name)) + "</span></a></th>";
+    }).join("") + "</tr></thead><tbody>";
+    rows.forEach(function (r) {
+      h += '<tr><th class="hm-c0">' + opts.rowHead(r) + "</th>";
+      STAGES.forEach(function (st) {
+        var n = cell(r, st).length, k = n === 0 ? 0 : Math.min(6, Math.ceil(n / mx * 6)), gap = n <= (opts.gap == null ? 2 : opts.gap);
+        h += '<td><' + (opts.href ? 'a href="' + opts.href(r, st) + '"' : 'button type="button" data-r="' + r + '" data-s="' + st.id + '"') + ' class="hm-x' + (gap ? " gap" : "") + (k >= 3 ? " dk" : "") + '" style="background:' + HM_R[k] + '" title="' + esc(t().hmCell(opts.rowName(r), L(st.name), n)) + '">' + (n || (opts.gap === -1 ? "·" : 0)) + "</" + (opts.href ? "a" : "button") + "></td>";
+      });
+      h += "</tr>";
+    });
+    h += '</tbody></table></div><div class="hm-leg"><span>' + esc(t().hmLess) + '</span><span class="hm-ramp">' + HM_R.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + "</span><span>" + esc(t().hmMore) + "</span>" + (opts.gap === -1 ? "" : '<span class="hm-gk"><i></i>' + esc(t().hmGap) + "</span>") + "</div>";
+    return h;
+  }
+
   function pageHome() {
     var tt = t();
     var oss = TOOLS.filter(function (x) { return x.type === "oss"; }).length;
@@ -255,59 +277,29 @@
       })() +
       "</div></section>";
 
-    h += '<div class="wrap"><section class="block start"><div class="sec-head"><div><h2>' + esc(tt.startTitle) + "</h2><p>" + esc(tt.startSub) + "</p></div></div>" +
-      '<div class="finder card"><b class="ft">' + esc(tt.finderTitle) + '</b><label><span>' + esc(tt.finderStage) + '</span><select id="f-stage"><option value="all">' + esc(tt.anyStage) + "</option>" +
-      STAGES.map(function (s) { return '<option value="' + s.id + '">' + esc(L(s.name)) + "</option>"; }).join("") + '</select></label><label><span>' + esc(tt.finderNeed) + '</span><select id="f-dim"><option value="all">' + esc(tt.anyNeed) + "</option>" +
-      DIMS.map(function (d) { return '<option value="' + d.id + '">' + esc(L(d.name)) + "</option>"; }).join("") + '</select></label><button class="btn primary" id="f-go">' + esc(tt.finderBtn) + ' <span id="f-n"></span></button></div>' +
-      '<div class="doors">' + tt.paths.map(function (x, i) {
-        var v = "";
-        if (i === 0) v = '<div class="door-step">' + OECD.map(function () { return "<i></i>"; }).join("<b></b>") + "</div>";
-        if (i === 1) v = '<div class="door-icons">' + DIMS.map(function (d) { return '<span style="background:' + d.color + '" title="' + esc(L(d.name)) + '">' + d.icon + "</span>"; }).join("") + "</div>";
-        if (i === 2) v = '<div class="door-big">' + allDuties() + "<small>🇪🇺 🇰🇷 🌐</small></div>";
-        if (i === 3) { var SD = window.ISO_STANDARDS || []; v = '<div class="door-layers">' + ISO_LAYERS.map(function (l, k) { var n = SD.filter(function (x) { return x.layer === l.id; }).length; return '<span style="flex:' + n + ";background:" + l.color + '" title="' + esc(L(l.name)) + ": " + n + '"></span>'; }).join("") + "</div>"; }
-        var lab = [tt.drStage, tt.drNeed, tt.drDuty(allDuties()), tt.drIso((window.ISO_STANDARDS || []).length)][i];
-        return '<a class="door dd' + i + '" href="' + x.href + '"><span class="door-k">' + esc(lab) + '</span><b class="door-h">' + esc(x.h) + '</b><span class="door-s">' + esc(x.p) + '</span><span class="door-v">' + v + '</span><span class="door-go">→</span></a>';
-      }).join("") + "</div></section>";
-    h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.lifecycle) + "</h2><p>" + esc(state.lens === "iso" ? tt.lifecycleSubIso : tt.lifecycleSub) + '</p></div>' + lensToggle() + '</div>' +
-      (state.lens === "iso" ? '<div class="card iso-note"><b>ISO/IEC 5338:2023</b> — ' + esc(tt.isoNote) + ' <a href="https://www.iso.org/standard/81118.html" target="_blank" rel="noopener">iso.org ↗</a></div>' : "") +
-      '<div class="lc' + (STAGES.length > 6 ? " lc-8" : "") + '" id="lc">';
-    STAGES.forEach(function (s, i) {
-      h += '<button class="stage' + (state.homeStage === s.id ? " on" : "") + '" data-stage="' + s.id + '"><div class="no">' + String(i + 1).padStart(2, "0") +
-        (s.aiSpecific ? ' <span class="ai-badge">AI</span>' : "") + '</div><div class="ic">' + (s.icon || ISO_ICON[s.id] || "•") + '</div><div class="nm">' + esc(L(s.name)) + '</div><div class="ct">' + toolsIn(s.id).length + esc(lang === "ko" ? tt.tools : tt.tools) + "</div></button>";
-    });
-    var gov = TOOLS.filter(function (x) { return x.category === "governance"; });
-    h += '</div>' + (state.lens === "oecd" ? '<div class="govern"><b>' + esc(tt.govern) + "</b>" + gov.map(function (x) { return '<a href="#/tool/' + x.id + '">' + esc(x.name) + "</a>"; }).join(" · ") + "</div>" : "") +
-      '<div class="card stage-panel" id="stage-panel"></div></section>';
+    var hmCell = function (d, st) { return TOOLS.filter(function (x) { return stagesOf(x).indexOf(st.id) >= 0 && dimsOf(x).indexOf(d) >= 0; }); };
+    var gaps = [];
+    DIMS.forEach(function (d) { STAGES.forEach(function (st) { gaps.push({ d: d, st: st, n: hmCell(d.id, st).length }); }); });
+    gaps.sort(function (x, y) { return x.n - y.n; });
+    h += '<div class="wrap"><section class="block hm-sec"><div class="sec-head"><div><h2>' + esc(tt.hmTitle) + "</h2><p>" + esc(tt.hmSub) + "</p></div>" + lensToggle() + "</div>" +
+      '<div class="card hm-card">' + heat(DIMS.map(function (d) { return d.id; }), null, hmCell, {
+        rowName: function (r) { return L(DIM_BY[r].name); },
+        rowHead: function (r) { var d = DIM_BY[r]; return '<a href="#/trust/' + r + '"><span class="hm-di" style="background:' + d.color + '">' + d.icon + '</span><span class="hm-rn">' + esc(L(d.name)) + "</span></a>"; },
+        href: function (r, st) { return "#/tools?stage=" + st.id + "&dim=" + r; }
+      }) +
+      '<div class="hm-gaps"><b>' + esc(tt.hmGaps) + "</b>" + gaps.slice(0, 3).map(function (g) {
+        return '<a href="#/tools?stage=' + g.st.id + "&dim=" + g.d.id + '"><span style="background:' + g.d.color + '">' + g.d.icon + "</span>" + esc(L(g.d.name)) + " · " + esc(L(g.st.name)) + " <em>" + g.n + "</em></a>";
+      }).join("") + "</div></div></section>";
+    h += '<section class="block doors-sec"><div class="doors">' + tt.paths.slice(2).map(function (x, j) {
+      var i = j + 2, v = "";
+      if (i === 2) v = '<div class="door-big">' + allDuties() + "<small>🇪🇺 🇰🇷 🌐</small></div>";
+      if (i === 3) { var SD = window.ISO_STANDARDS || []; v = '<div class="door-layers">' + ISO_LAYERS.map(function (l) { var n = SD.filter(function (x) { return x.layer === l.id; }).length; return '<span style="flex:' + n + ";background:" + l.color + '" title="' + esc(L(l.name)) + ": " + n + '"></span>'; }).join("") + "</div>"; }
+      var lab = [tt.drDuty(), tt.drIso((window.ISO_STANDARDS || []).length)][j];
+      return '<a class="door dd' + i + '" href="' + x.href + '"><span class="door-k">' + esc(lab) + '</span><b class="door-h">' + esc(x.h) + '</b><span class="door-s">' + esc(x.p) + '</span><span class="door-v">' + v + '</span><span class="door-go">→</span></a>';
+    }).join("") + "</div></section>";
+    h += crosslink() + "</div>";
 
-    h += "</div></section>" + crosslink() + "</div>";
-
-    return { html: h, after: function () {
-      function drawPanel() {
-        var s = STAGES.filter(function (x) { return x.id === state.homeStage; })[0];
-        var list = toolsIn(s.id);
-        var procs = s.processes ? '<div class="procs"><span class="lbl">' + esc(t().processes) + "</span>" + (s.processes[lang] || []).map(function (p) { return '<span class="proc' + (/AI/.test(p) && /특화|specific/.test(p) ? " ai" : "") + '">' + esc(p) + "</span>"; }).join("") + "</div>" : "";
-        $("stage-panel").innerHTML = "<h3>" + (s.icon || ISO_ICON[s.id]) + " " + esc(L(s.name)) + '</h3><p class="sub">' + esc(L(s.desc)) + "</p>" + procs + '<div class="mini-grid">' +
-          list.slice(0, 8).map(function (x) {
-            return '<a class="mini" href="#/tool/' + x.id + '"><span class="dot" style="background:' + CATS[x.category].color + '"></span><span><b>' + esc(x.name) + "</b><span>" + esc(L(CATS[x.category].name)) + "</span></span></a>";
-          }).join("") + '</div><p style="margin:16px 0 0"><a style="font-weight:700;color:var(--brand);text-decoration:none" href="#/tools?stage=' + s.id + '">' + esc(list.length > 8 ? t().moreTools(list.length - 8) : t().seeStage) + "</a></p>";
-        document.querySelectorAll("#lc .stage").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-stage") === state.homeStage); });
-      }
-      $("lc").addEventListener("click", function (ev) {
-        var b = ev.target.closest(".stage"); if (!b) return;
-        state.homeStage = b.getAttribute("data-stage"); drawPanel();
-      });
-      drawPanel(); bindLens();
-      function fcount() {
-        var st = $("f-stage").value, dm = $("f-dim").value;
-        var n = TOOLS.filter(function (x) { return (st === "all" || stagesOf(x).indexOf(st) >= 0) && (dm === "all" || dimsOf(x).indexOf(dm) >= 0); }).length;
-        $("f-n").textContent = "(" + n + ")";
-      }
-      $("f-stage").addEventListener("change", fcount); $("f-dim").addEventListener("change", fcount); fcount();
-      $("f-go").addEventListener("click", function () {
-        var q = []; if ($("f-stage").value !== "all") q.push("stage=" + $("f-stage").value); if ($("f-dim").value !== "all") q.push("dim=" + $("f-dim").value);
-        location.hash = "#/tools" + (q.length ? "?" + q.join("&") : "");
-      });
-    } };
+    return { html: h, after: bindLens };
   }
 
   function pageTools(params) {
@@ -488,17 +480,13 @@
       { k: tt.kRich, v: '<span class="kp-txt">' + esc(L(CATS[cc[0].c].name)) + "</span>", sub: esc(tt.nTools(cc[0].n)), href: "#/tools?cat=" + cc[0].c, tone: "green" },
       { k: tt.kThin, v: '<span class="kp-txt">' + esc(L(CATS[cc[cc.length - 1].c].name)) + "</span>", sub: esc(tt.nTools(cc[cc.length - 1].n)), href: "#/tools?cat=" + cc[cc.length - 1].c, tone: "amber" }
     ]);
-    h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.matrix) + '</h2></div>' + lensToggle() + '</div><div class="matrix-wrap"><table class="matrix"><thead><tr><th></th>' +
-      STAGES.map(function (s) { return "<th>" + (s.icon || ISO_ICON[s.id]) + " " + esc(L(s.name)) + (s.aiSpecific ? ' <span class="ai-badge">AI</span>' : "") + "</th>"; }).join("") + "</tr></thead><tbody>";
-    CAT_KEYS.forEach(function (c) {
-      h += '<tr><th style="border-left:4px solid ' + CATS[c].color + '">' + esc(L(CATS[c].name)) + "</th>";
-      STAGES.forEach(function (s) {
-        var list = TOOLS.filter(function (x) { return x.category === c && stagesOf(x).indexOf(s.id) >= 0; });
-        h += list.length ? "<td>" + list.map(function (x) { return '<a href="#/tool/' + x.id + '">' + esc(x.name) + "</a>"; }).join("") + "</td>" : '<td class="empty-cell">—</td>';
-      });
-      h += "</tr>";
-    });
-    h += "</tbody></table></div></section>";
+    var mxCell = function (c, st) { return TOOLS.filter(function (x) { return x.category === c && stagesOf(x).indexOf(st.id) >= 0; }); };
+    h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.matrix) + "</h2><p>" + esc(tt.mxSub) + "</p></div>" + lensToggle() + '</div><div class="card hm-card">' +
+      heat(CAT_KEYS, null, mxCell, {
+        rowName: function (c) { return L(CATS[c].name); },
+        gap: -1,
+        rowHead: function (c) { return '<a href="#/tools?cat=' + c + '"><span class="hm-di sq" style="background:' + CATS[c].color + '"></span><span class="hm-rn">' + esc(L(CATS[c].name)) + "</span></a>"; }
+      }) + '<div class="hm-detail" id="mx-detail"><p class="muted">' + esc(tt.mxPick) + "</p></div></div></section>";
     // crosswalk
     h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.crosswalk) + "</h2><p>" + esc(tt.crosswalkSub) + '</p></div></div><div class="matrix-wrap"><table class="matrix xw"><thead><tr><th>ISO/IEC 5338</th><th>' + esc(tt.lensOecd) + "</th><th>" + esc(tt.processes) + "</th></tr></thead><tbody>";
     ISO.forEach(function (st) {
@@ -517,7 +505,18 @@
       });
     });
     h += "</div></section>" + crosslink() + "</div>";
-    return { html: h, after: bindLens };
+    return { html: h, after: function () {
+      bindLens();
+      var box = document.querySelector(".hm-card .hm");
+      box.addEventListener("click", function (ev) {
+        var b = ev.target.closest("button.hm-x"); if (!b) return;
+        document.querySelectorAll(".hm-x.sel").forEach(function (x) { x.classList.remove("sel"); });
+        b.classList.add("sel");
+        var c = b.getAttribute("data-r"), st = STAGES.filter(function (x) { return x.id === b.getAttribute("data-s"); })[0], list = mxCell(c, st);
+        $("mx-detail").innerHTML = '<h4><span class="hm-di sq" style="background:' + CATS[c].color + '"></span>' + esc(L(CATS[c].name)) + " · " + esc(L(st.name)) + " <em>" + list.length + "</em></h4>" +
+          (list.length ? '<div class="chips">' + list.map(function (x) { return '<a class="chip" href="#/tool/' + x.id + '">' + esc(x.name) + "</a>"; }).join("") + "</div>" : '<p class="muted">—</p>');
+      });
+    } };
   }
 
   function pageIso() {
