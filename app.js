@@ -78,6 +78,10 @@
       finderTitle: "빠른 찾기", finderStage: "지금 단계", finderNeed: "필요한 과제", finderBtn: "도구 보기", anyStage: "모든 단계", anyNeed: "모든 과제",
       moreFilters: "분야·유형 필터", showing: function (n, all) { return "전체 " + all + "개 중 " + n + "개"; }, clearAll: "모두 지우기",
       guideTitle: "사용 가이드 · 워크시트", gTime: "소요 시간", gWho: "참여자", gOut: "결과물", gBefore: "시작 전 준비", gSteps: "단계별 사용법", gRead: "결과 해석", gPitfalls: "자주 하는 실수", gWorksheet: "워크시트", gWsNote: "입력한 내용은 이 브라우저에만 저장되며 어디로도 전송되지 않습니다.", gPrint: "인쇄 / PDF 저장", gCopy: "마크다운으로 복사", gClear: "모두 지우기", gCopied: "복사했습니다", gSources: "출처", gRecord: "기록할 것", gBadge: "가이드", gOnly: "가이드 있는 도구만", gJump: "사용 가이드 보기 ↓", copyCode: "복사", gCount: function (n) { return n + "개 도구에 단계별 가이드와 워크시트가 있습니다"; }, gConfirm: "워크시트 입력 내용을 모두 지울까요?",
+      kNewB: "NEW", wnK: "새 소식", wnGuides: function (n, names) { return n + "개 도구에 단계별 사용 가이드·워크시트 추가 (" + names + " 등)"; }, wnTools: function (n) { return "신뢰성 도구 " + n + "개 새로 추가"; },
+      drStage: "생애주기 6단계", drNeed: "신뢰성 과제 9개", drDuty: function () { return "EU · 한국 규제 의무"; }, drIso: function (n) { return "ISO/IEC 표준 " + n + "개"; },
+      kGuides: "단계별 가이드가 있는 도구", kGuidesSub: "눌러서 가이드 있는 도구만 보기", kAdded: "최근 30일에 추가된 도구", kAddedSub: function (d) { return d + " 업데이트"; },
+      kDuties: "매핑된 규제 의무", kDutiesSub: "EU AI법 · 한국 AI기본법 등", kRich: "도구가 가장 많은 분야", kThin: "도구가 가장 적은 분야",
       kKey: "핵심 요약", kType: "유형", kStages: "생애주기 적용", kStagesSub: function (n, all) { return all + "단계 중 " + n + "단계"; }, kGuide: "사용 가이드", kGuideYes: "단계별 가이드 있음", kGuideGo: "가이드 보기 ↓", kGuideNo: "가이드 준비 중",
       kNeeds: "관련 신뢰성 과제", kHere: "이 과제의 도구", kStart: "먼저 볼 도구", kStartSub: "단계별 가이드가 있는 도구 우선", kPeak: "도구가 가장 많은 단계",
       kStd: "매핑된 표준", kPub: "발행된 표준", kDev: "개발 중인 표준", kDevSub: "발행되면 매월 점검에서 갱신",
@@ -134,6 +138,10 @@
       finderTitle: "Quick finder", finderStage: "Your stage", finderNeed: "Your need", finderBtn: "Show tools", anyStage: "Any stage", anyNeed: "Any need",
       moreFilters: "Category & type filters", showing: function (n, all) { return n + " of " + all + " tools"; }, clearAll: "Clear all",
       guideTitle: "How to use · worksheet", gTime: "Time", gWho: "Who", gOut: "You'll get", gBefore: "Before you start", gSteps: "Step by step", gRead: "Reading the results", gPitfalls: "Common mistakes", gWorksheet: "Worksheet", gWsNote: "What you type is saved only in this browser and never sent anywhere.", gPrint: "Print / save as PDF", gCopy: "Copy as Markdown", gClear: "Clear all", gCopied: "Copied", gSources: "Sources", gRecord: "Record", gBadge: "Guide", gOnly: "Only tools with a guide", gJump: "Open the usage guide ↓", copyCode: "Copy", gCount: function (n) { return n + " tools have a step-by-step guide and worksheet"; }, gConfirm: "Clear everything in this worksheet?",
+      kNewB: "NEW", wnK: "What's new", wnGuides: function (n, names) { return "Step-by-step guides and worksheets for " + n + " tools (" + names + " and more)"; }, wnTools: function (n) { return n + " new trustworthy-AI tools added"; },
+      drStage: "6 lifecycle stages", drNeed: "9 trust needs", drDuty: function () { return "EU & Korea duties"; }, drIso: function (n) { return n + " ISO/IEC standards"; },
+      kGuides: "Tools with a step-by-step guide", kGuidesSub: "Click to show only those tools", kAdded: "Tools added in the last 30 days", kAddedSub: function (d) { return "Update of " + d; },
+      kDuties: "Regulatory duties mapped", kDutiesSub: "EU AI Act, Korea AI Basic Act and more", kRich: "Best-equipped area", kThin: "Thinnest area",
       kKey: "Key points", kType: "Type", kStages: "Lifecycle coverage", kStagesSub: function (n, all) { return n + " of " + all + " stages"; }, kGuide: "Usage guide", kGuideYes: "Step-by-step guide available", kGuideGo: "Open guide ↓", kGuideNo: "Guide coming later",
       kNeeds: "Trust needs it helps with", kHere: "Tools for this need", kStart: "Start with", kStartSub: "Tools with a step-by-step guide first", kPeak: "Stage with the most tools",
       kStd: "Standards mapped", kPub: "Published", kDev: "In development", kDevSub: "Updated by the monthly check once published",
@@ -189,10 +197,16 @@
   }
   function catTag(c) { return '<span class="ctag" style="background:' + CATS[c].color + '">' + esc(L(CATS[c].name)) + "</span>"; }
 
+  function daysAgo(d) { var p = String(d).split("-").map(Number); var t0 = new Date(p[0], (p[1] || 1) - 1, p[2] || 1); var n = new Date(); n.setHours(0, 0, 0, 0); return Math.round((n - t0) / 864e5); }
+  function recent(d) { return d && daysAgo(d) >= 0 && daysAgo(d) <= 30; }
+  function newB(d) { return recent(d) ? '<span class="newb">' + esc(t().kNewB) + "</span>" : ""; }
+  function fmtD(d) { var p = String(d).split("-").map(Number); var x = new Date(p[0], p[1] - 1, p[2]); return lang === "ko" ? p[0] + "년 " + p[1] + "월 " + p[2] + "일" : x.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); }
+  function allDuties() { var n = 0; CAT_KEYS.forEach(function (c) { n += ((CATS[c].duties || {})[lang] || []).length; }); return n; }
+
   function toolCard(x) {
     var dots = STAGES.map(function (s) { return '<i class="' + (stagesOf(x).indexOf(s.id) >= 0 ? "on" : "") + '" title="' + esc(L(s.name)) + '"></i>'; }).join("");
     return '<a class="card tool fade" href="#/tool/' + x.id + '"><div class="top">' + catTag(x.category) + '<span class="ttype">' + (GUIDES[x.id] ? '<span class="gbadge">✎ ' + esc(t().gBadge) + "</span> " : "") + esc(t().type[x.type]) + "</span></div>" +
-      "<h3>" + esc(x.name) + '</h3><div class="by">' + esc(x.maintainer) + " · " + esc(L(x.license)) + "</div>" +
+      "<h3>" + esc(x.name) + newB(x.added) + '</h3><div class="by">' + esc(x.maintainer) + " · " + esc(L(x.license)) + "</div>" +
       "<p>" + esc(L(x.desc)) + "</p>" +
       '<div class="dots">' + dots + '</div><div class="dots-lbl"><span>' + esc(stageName(STAGES[0].id)) + "</span><span>" + esc(stageName(STAGES[STAGES.length - 1].id)) + "</span></div></a>";
   }
@@ -231,13 +245,29 @@
       "<h1>" + esc(tt.heroA) + "<br><em>" + esc(tt.heroB) + "</em></h1>" +
       '<p class="lead">' + esc(tt.lead) + "</p>" +
       '<div class="cta"><a class="btn primary" href="#/tools">' + esc(tt.ctaTools) + ' →</a><a class="btn ghost" href="#/map">' + esc(tt.ctaMap) + "</a></div>" +
+      (function () {
+        var gk = Object.keys(GUIDES), gd = gk.map(function (k) { return GUIDES[k].added || ""; }).sort().pop() || "";
+        var nt = TOOLS.filter(function (x) { return x.added; }), td = nt.map(function (x) { return x.added; }).sort().pop() || "";
+        if (!gd && !td) return "";
+        var useG = gd >= td, d = useG ? gd : td;
+        var txt = useG ? tt.wnGuides(gk.length, gk.slice(0, 2).map(function (k) { return BY_ID[k] ? BY_ID[k].name : k; }).join(", ")) : tt.wnTools(nt.length);
+        return '<a class="ticker" href="' + (useG ? "#/tools?guide=1" : "#/tools") + '"><span class="tk-k">' + (recent(d) ? esc(tt.kNewB) : esc(tt.wnK)) + '</span><span class="tk-t">' + esc(txt) + '</span><span class="tk-d">' + fmtD(d) + " →</span></a>";
+      })() +
       "</div></section>";
 
     h += '<div class="wrap"><section class="block start"><div class="sec-head"><div><h2>' + esc(tt.startTitle) + "</h2><p>" + esc(tt.startSub) + "</p></div></div>" +
       '<div class="finder card"><b class="ft">' + esc(tt.finderTitle) + '</b><label><span>' + esc(tt.finderStage) + '</span><select id="f-stage"><option value="all">' + esc(tt.anyStage) + "</option>" +
       STAGES.map(function (s) { return '<option value="' + s.id + '">' + esc(L(s.name)) + "</option>"; }).join("") + '</select></label><label><span>' + esc(tt.finderNeed) + '</span><select id="f-dim"><option value="all">' + esc(tt.anyNeed) + "</option>" +
       DIMS.map(function (d) { return '<option value="' + d.id + '">' + esc(L(d.name)) + "</option>"; }).join("") + '</select></label><button class="btn primary" id="f-go">' + esc(tt.finderBtn) + ' <span id="f-n"></span></button></div>' +
-      '<div class="paths">' + tt.paths.map(function (x) { return '<a class="card path" href="' + x.href + '"><span class="pi">' + x.ic + "</span><b>" + esc(x.h) + "</b><span>" + esc(x.p) + "</span></a>"; }).join("") + "</div></section>";
+      '<div class="doors">' + tt.paths.map(function (x, i) {
+        var v = "";
+        if (i === 0) v = '<div class="door-step">' + OECD.map(function () { return "<i></i>"; }).join("<b></b>") + "</div>";
+        if (i === 1) v = '<div class="door-icons">' + DIMS.map(function (d) { return '<span style="background:' + d.color + '" title="' + esc(L(d.name)) + '">' + d.icon + "</span>"; }).join("") + "</div>";
+        if (i === 2) v = '<div class="door-big">' + allDuties() + "<small>🇪🇺 🇰🇷 🌐</small></div>";
+        if (i === 3) { var SD = window.ISO_STANDARDS || []; v = '<div class="door-layers">' + ISO_LAYERS.map(function (l, k) { var n = SD.filter(function (x) { return x.layer === l.id; }).length; return '<span style="flex:' + n + ";background:" + l.color + '" title="' + esc(L(l.name)) + ": " + n + '"></span>'; }).join("") + "</div>"; }
+        var lab = [tt.drStage, tt.drNeed, tt.drDuty(allDuties()), tt.drIso((window.ISO_STANDARDS || []).length)][i];
+        return '<a class="door dd' + i + '" href="' + x.href + '"><span class="door-k">' + esc(lab) + '</span><b class="door-h">' + esc(x.h) + '</b><span class="door-s">' + esc(x.p) + '</span><span class="door-v">' + v + '</span><span class="door-go">→</span></a>';
+      }).join("") + "</div></section>";
     h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.lifecycle) + "</h2><p>" + esc(state.lens === "iso" ? tt.lifecycleSubIso : tt.lifecycleSub) + '</p></div>' + lensToggle() + '</div>' +
       (state.lens === "iso" ? '<div class="card iso-note"><b>ISO/IEC 5338:2023</b> — ' + esc(tt.isoNote) + ' <a href="https://www.iso.org/standard/81118.html" target="_blank" rel="noopener">iso.org ↗</a></div>' : "") +
       '<div class="lc' + (STAGES.length > 6 ? " lc-8" : "") + '" id="lc">';
@@ -286,13 +316,18 @@
     var moreOpen = state.cat !== "all" || state.type !== "all";
     var h = '<section class="page-head"><div class="wrap"><h1>' + esc(tt.allTitle) + "</h1><p>" + esc(tt.allSub) + "</p></div></section>" +
       '<div class="wrap"><div class="filters"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" autocomplete="off" placeholder="' + esc(tt.search) + '" value="' + esc(state.q) + '"></div>' +
-      '<div class="gtoggle-row"><button type="button" class="gtoggle' + (state.guide ? " on" : "") + '" id="gtoggle">✎ ' + esc(tt.gOnly) + '</button><span class="muted small">' + esc(tt.gCount(Object.keys(GUIDES).length)) + "</span></div>" +
+      '<div class="gtoggle-row"><button type="button" class="gtoggle' + (state.guide ? " on" : "") + '" id="gtoggle">✎ ' + esc(tt.gOnly) + '</button></div>' +
       '<div class="frow' + (params.focus === "stage" ? " focus" : "") + '">' + chipRow(tt.fStage, "stage", STAGES.map(function (s) { return s.id; }), stageName, state.stage) + lensToggle() + "</div>" +
       chipRow(tt.fDim, "dim", DIMS.map(function (d) { return d.id; }), function (d) { return L(DIM_BY[d].name); }, state.dim) +
       '<details class="more"' + (moreOpen ? " open" : "") + "><summary>" + esc(tt.moreFilters) + "</summary>" +
       chipRow(tt.fCat, "cat", CAT_KEYS, function (c) { return L(CATS[c].name); }, state.cat) +
       chipRow(tt.fType, "type", TYPES, function (x) { return tt.type[x]; }, state.type) + "</details>" +
       '</div><div class="active-bar" id="active"></div><div class="grid" id="grid"></div>' + glanceHtml() + '</div>';
+    var nt = TOOLS.filter(function (x) { return recent(x.added); }), lastAdd = TOOLS.map(function (x) { return x.added || ""; }).sort().pop();
+    h = h.replace('<div class="wrap"><div class="filters">', '<div class="wrap">' + kp([
+      { k: tt.kGuides, v: Object.keys(GUIDES).length + '<small> / ' + TOOLS.length + "</small>", sub: esc(tt.kGuidesSub), href: "#/tools?guide=1", tone: "green" },
+      { k: tt.kAdded, v: String(nt.length) + (nt.length ? '<span class="newb">' + esc(tt.kNewB) + "</span>" : ""), sub: lastAdd ? esc(tt.kAddedSub(fmtD(lastAdd))) : "", tone: "red" }
+    ]) + '<div class="filters">');
     return { html: h, after: function () {
       function draw() {
         var s = state.q.trim().toLowerCase();
@@ -344,7 +379,7 @@
     if (!x) return '<div class="wrap"><p class="empty">' + esc(tt.notFound) + ' <a href="#/tools">' + esc(tt.back) + "</a></p></div>";
     var c = CATS[x.category];
     var h = '<section class="law-hero tool-hero"><div class="wrap"><a class="crumb" href="#/tools">' + esc(tt.back) + "</a>" +
-      '<h1 style="margin-top:18px">' + esc(x.name) + '</h1><div class="official">' + esc(x.maintainer) + "</div>" +
+      '<h1 style="margin-top:18px">' + esc(x.name) + newB(x.added) + '</h1><div class="official">' + esc(x.maintainer) + "</div>" +
       '<div class="tags">' + catTag(x.category) + '<span class="tag">' + esc(tt.type[x.type]) + '</span><span class="tag">' + esc(L(x.license)) + "</span></div>" +
       '<a class="btn primary big-cta" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(tt.visit) + "</a>" +
       (GUIDES[id] ? ' <a class="btn ghost big-cta" href="#" id="to-guide">' + esc(tt.gJump) + "</a>" : "") + "</div></section>";
@@ -380,7 +415,7 @@
 
   function guideHtml(id, g, numHtml) {
     var tt = t();
-    var h = '<section id="guide" class="guide"><h2>' + numHtml + esc(tt.guideTitle) + "</h2>" +
+    var h = '<section id="guide" class="guide"><h2>' + numHtml + esc(tt.guideTitle) + newB(g.added) + "</h2>" +
       '<div class="gmeta"><div><span>' + esc(tt.gTime) + "</span><b>" + esc(L(g.time)) + "</b></div><div><span>" + esc(tt.gWho) + "</span><b>" + esc(L(g.who)) + "</b></div><div><span>" + esc(tt.gOut) + "</span><b>" + esc(L(g.output)) + "</b></div></div>";
     h += '<h3 class="gh">' + esc(tt.gBefore) + '</h3><ul class="gbefore">' + g.before.map(function (b) { return "<li>" + esc(L(b)) + "</li>"; }).join("") + "</ul>";
     h += '<h3 class="gh">' + esc(tt.gSteps) + '</h3><ol class="gsteps">' + g.steps.map(function (st) {
@@ -447,6 +482,12 @@
   function pageMap() {
     var tt = t();
     var h = '<section class="page-head"><div class="wrap"><h1>' + esc(tt.mapTitle) + "</h1><p>" + esc(tt.mapSub) + "</p></div></section><div class=\"wrap\">";
+    var cc = CAT_KEYS.map(function (c) { return { c: c, n: TOOLS.filter(function (x) { return x.category === c; }).length }; }).sort(function (a, b) { return b.n - a.n; });
+    h += kp([
+      { k: tt.kDuties, v: String(allDuties()), sub: esc(tt.kDutiesSub), href: "#/map?go=duty", tone: "blue" },
+      { k: tt.kRich, v: '<span class="kp-txt">' + esc(L(CATS[cc[0].c].name)) + "</span>", sub: esc(tt.nTools(cc[0].n)), href: "#/tools?cat=" + cc[0].c, tone: "green" },
+      { k: tt.kThin, v: '<span class="kp-txt">' + esc(L(CATS[cc[cc.length - 1].c].name)) + "</span>", sub: esc(tt.nTools(cc[cc.length - 1].n)), href: "#/tools?cat=" + cc[cc.length - 1].c, tone: "amber" }
+    ]);
     h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.matrix) + '</h2></div>' + lensToggle() + '</div><div class="matrix-wrap"><table class="matrix"><thead><tr><th></th>' +
       STAGES.map(function (s) { return "<th>" + (s.icon || ISO_ICON[s.id]) + " " + esc(L(s.name)) + (s.aiSpecific ? ' <span class="ai-badge">AI</span>' : "") + "</th>"; }).join("") + "</tr></thead><tbody>";
     CAT_KEYS.forEach(function (c) {

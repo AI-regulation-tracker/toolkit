@@ -3,6 +3,7 @@
 window.TOOL_GUIDES = {
 
   aif360: {
+    added: "2026-12-07",
     time: { ko: "2~4시간 (데이터 준비 상태에 따라)", en: "2–4 hours, depending on data readiness" },
     who: { ko: "데이터 과학자 + 도메인 담당자(보호 속성·유리한 결과 정의)", en: "Data scientist plus a domain owner (to define protected attributes and the favourable outcome)" },
     output: { ko: "그룹별 공정성 지표표, 완화 전후 비교, 편향 평가 기록", en: "Fairness metrics by group, before/after mitigation comparison, a bias assessment record" },
@@ -69,6 +70,7 @@ window.TOOL_GUIDES = {
   },
 
   fairlearn: {
+    added: "2026-12-07",
     time: { ko: "1~3시간", en: "1–3 hours" },
     who: { ko: "데이터 과학자 + 서비스 담당자", en: "Data scientist plus the service owner" },
     output: { ko: "그룹별 성능표(MetricFrame), 격차 요약, 필요 시 완화 모델", en: "A per-group performance table (MetricFrame), gap summary, and a mitigated model if needed" },
@@ -127,6 +129,7 @@ window.TOOL_GUIDES = {
   },
 
   shap: {
+    added: "2026-12-07",
     time: { ko: "1~2시간 (모델 크기에 따라 계산이 오래 걸릴 수 있음)", en: "1–2 hours (computation can be slow for large models)" },
     who: { ko: "데이터 과학자, 결과 설명은 서비스·법무 담당자와 함께", en: "Data scientist; explanations reviewed with service and legal owners" },
     output: { ko: "전역 중요도 그림, 개별 예측 설명, 설명가능성 기록", en: "Global importance plots, individual prediction explanations, an explainability record" },
@@ -182,6 +185,7 @@ window.TOOL_GUIDES = {
   },
 
   presidio: {
+    added: "2026-12-07",
     time: { ko: "반나절 (한국어 인식기 추가 시 더 걸림)", en: "Half a day (longer if you add Korean recognisers)" },
     who: { ko: "데이터 엔지니어 + 개인정보 담당자", en: "Data engineer plus the privacy officer" },
     output: { ko: "개인정보 탐지 결과, 비식별 처리된 데이터, 탐지 성능 기록", en: "PII detection results, de-identified data, a detection-quality record" },
@@ -237,6 +241,7 @@ window.TOOL_GUIDES = {
   },
 
   "canada-aia": {
+    added: "2026-12-07",
     time: { ko: "질문지 작성 1~2시간, 자료 수집 포함 며칠", en: "1–2 hours for the questionnaire; days including evidence gathering" },
     who: { ko: "사업 담당자 주도, 데이터·법무·개인정보 담당자 참여", en: "Led by the business owner, with data, legal and privacy staff" },
     output: { ko: "영향 수준(I~IV), 위험·완화 점수, 수준별 필요 조치 목록", en: "An impact level (I–IV), risk and mitigation scores, and the actions required at that level" },
@@ -292,6 +297,7 @@ window.TOOL_GUIDES = {
   },
 
   "nist-ai-rmf": {
+    added: "2026-12-07",
     time: { ko: "초기 적용 몇 주, 이후 지속 운영", en: "A few weeks to set up, then ongoing" },
     who: { ko: "AI 거버넌스 책임자 주도, 개발·법무·보안·현업 참여", en: "Led by the AI governance lead, with engineering, legal, security and business teams" },
     output: { ko: "기능별 현황 평가, 우선 조치 목록, AI 위험관리 프로필", en: "A status assessment per function, priority actions, and your AI risk-management profile" },
@@ -342,6 +348,7 @@ window.TOOL_GUIDES = {
   },
 
   "owasp-llm-top10": {
+    added: "2026-12-07",
     time: { ko: "설계 검토 반나절, 시험은 범위에 따라", en: "Half a day for the design review; testing time varies" },
     who: { ko: "보안 담당자 + LLM 애플리케이션 개발자", en: "Security lead plus the LLM application developers" },
     output: { ko: "항목별 위험 판정, 대응 통제 목록, 레드티밍 범위", en: "A risk rating per item, a control list, and a red-teaming scope" },
@@ -396,6 +403,7 @@ window.TOOL_GUIDES = {
   },
 
   "model-cards": {
+    added: "2026-12-07",
     time: { ko: "초안 2~4시간, 이후 모델 갱신 때마다 업데이트", en: "2–4 hours for a first draft; update with every model release" },
     who: { ko: "모델 개발자 작성, 법무·서비스 담당자 검토", en: "Written by model developers, reviewed by legal and service owners" },
     output: { ko: "모델 카드 문서 (EU AI법 기술문서·투명성 자료의 기초)", en: "A model card (a base for EU AI Act technical documentation and transparency information)" },
