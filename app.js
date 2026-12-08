@@ -215,6 +215,15 @@
     }).join("") + "</div></section>";
   }
 
+  function glanceHtml() {
+    var tt = t(), h = "";
+    h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.vGlance) + "</h2><p>" + esc(tt.vGlanceSub) + '</p></div></div><div class="glance"><div class="card fig"><h3>' + esc(tt.vByStage) + "</h3>" +
+      CH.columns(OECD.map(function (s) { return { label: L(s.name), parts: TYPES.map(function (ty) { return { k: tt.type[ty], color: TYPE_COLOR[ty], v: TOOLS.filter(function (x) { return x.type === ty && (x.stages || []).indexOf(s.id) >= 0; }).length }; }) }; }), { h: 160 }) +
+      '<ul class="ch-leg row">' + TYPES.map(function (ty) { return '<li><i style="background:' + TYPE_COLOR[ty] + '"></i>' + esc(tt.type[ty]) + "</li>"; }).join("") + "</ul></div>" +
+      '<div class="card fig"><h3>' + esc(tt.vByType) + "</h3>" + CH.donut(TYPES.map(function (ty) { return { v: TOOLS.filter(function (x) { return x.type === ty; }).length, color: TYPE_COLOR[ty], label: tt.type[ty] }; }), { n: TOOLS.length, label: tt.vTools }) + "</div></div></section>";
+    return h;
+  }
+
   function pageHome() {
     var tt = t();
     var oss = TOOLS.filter(function (x) { return x.type === "oss"; }).length;
@@ -222,8 +231,7 @@
       "<h1>" + esc(tt.heroA) + "<br><em>" + esc(tt.heroB) + "</em></h1>" +
       '<p class="lead">' + esc(tt.lead) + "</p>" +
       '<div class="cta"><a class="btn primary" href="#/tools">' + esc(tt.ctaTools) + ' →</a><a class="btn ghost" href="#/map">' + esc(tt.ctaMap) + "</a></div>" +
-      '<div class="stats"><div class="stat"><b>' + TOOLS.length + "</b><span>" + esc(tt.stTools) + '</span></div><div class="stat"><b>' + STAGES.length + "</b><span>" + esc(tt.stStages) +
-      '</span></div><div class="stat"><b>' + CAT_KEYS.length + "</b><span>" + esc(tt.stCats) + '</span></div><div class="stat"><b>' + oss + "</b><span>" + esc(tt.stOss) + "</span></div></div></div></section>";
+      "</div></section>";
 
     h += '<div class="wrap"><section class="block start"><div class="sec-head"><div><h2>' + esc(tt.startTitle) + "</h2><p>" + esc(tt.startSub) + "</p></div></div>" +
       '<div class="finder card"><b class="ft">' + esc(tt.finderTitle) + '</b><label><span>' + esc(tt.finderStage) + '</span><select id="f-stage"><option value="all">' + esc(tt.anyStage) + "</option>" +
@@ -241,16 +249,6 @@
     h += '</div>' + (state.lens === "oecd" ? '<div class="govern"><b>' + esc(tt.govern) + "</b>" + gov.map(function (x) { return '<a href="#/tool/' + x.id + '">' + esc(x.name) + "</a>"; }).join(" · ") + "</div>" : "") +
       '<div class="card stage-panel" id="stage-panel"></div></section>';
 
-    h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.vGlance) + "</h2><p>" + esc(tt.vGlanceSub) + '</p></div></div><div class="glance"><div class="card fig"><h3>' + esc(tt.vByStage) + "</h3>" +
-      CH.columns(OECD.map(function (s) { return { label: L(s.name), parts: TYPES.map(function (ty) { return { k: tt.type[ty], color: TYPE_COLOR[ty], v: TOOLS.filter(function (x) { return x.type === ty && (x.stages || []).indexOf(s.id) >= 0; }).length }; }) }; }), { h: 160 }) +
-      '<ul class="ch-leg row">' + TYPES.map(function (ty) { return '<li><i style="background:' + TYPE_COLOR[ty] + '"></i>' + esc(tt.type[ty]) + "</li>"; }).join("") + "</ul></div>" +
-      '<div class="card fig"><h3>' + esc(tt.vByType) + "</h3>" + CH.donut(TYPES.map(function (ty) { return { v: TOOLS.filter(function (x) { return x.type === ty; }).length, color: TYPE_COLOR[ty], label: tt.type[ty] }; }), { n: TOOLS.length, label: tt.vTools }) + "</div></div></section>";
-    h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.trustHead) + "</h2><p>" + esc(tt.trustHeadSub) + '</p></div><a href="#/trust/impact">' + esc(tt.navTrust) + ' →</a></div><div class="dims">';
-    DIMS.forEach(function (d) {
-      var n = TOOLS.filter(function (x) { return dimsOf(x).indexOf(d.id) >= 0; }).length;
-      h += '<a class="card dim" style="--c:' + d.color + '" href="#/trust/' + d.id + '"><span class="di">' + d.icon + "</span><b>" + esc(L(d.name)) + "</b><span>" + esc(tt.nTools(n)) + "</span></a>";
-    });
-    h += "</div></section>";
     h += "</div></section>" + crosslink() + "</div>";
 
     return { html: h, after: function () {
@@ -294,7 +292,7 @@
       '<details class="more"' + (moreOpen ? " open" : "") + "><summary>" + esc(tt.moreFilters) + "</summary>" +
       chipRow(tt.fCat, "cat", CAT_KEYS, function (c) { return L(CATS[c].name); }, state.cat) +
       chipRow(tt.fType, "type", TYPES, function (x) { return tt.type[x]; }, state.type) + "</details>" +
-      '</div><div class="active-bar" id="active"></div><div class="grid" id="grid"></div></div>';
+      '</div><div class="active-bar" id="active"></div><div class="grid" id="grid"></div>' + glanceHtml() + '</div>';
     return { html: h, after: function () {
       function draw() {
         var s = state.q.trim().toLowerCase();
