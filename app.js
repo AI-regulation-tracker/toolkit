@@ -78,6 +78,9 @@
       finderTitle: "빠른 찾기", finderStage: "지금 단계", finderNeed: "필요한 과제", finderBtn: "도구 보기", anyStage: "모든 단계", anyNeed: "모든 과제",
       moreFilters: "분야·유형 필터", showing: function (n, all) { return "전체 " + all + "개 중 " + n + "개"; }, clearAll: "모두 지우기",
       guideTitle: "사용 가이드 · 워크시트", gTime: "소요 시간", gWho: "참여자", gOut: "결과물", gBefore: "시작 전 준비", gSteps: "단계별 사용법", gRead: "결과 해석", gPitfalls: "자주 하는 실수", gWorksheet: "워크시트", gWsNote: "입력한 내용은 이 브라우저에만 저장되며 어디로도 전송되지 않습니다.", gPrint: "인쇄 / PDF 저장", gCopy: "마크다운으로 복사", gClear: "모두 지우기", gCopied: "복사했습니다", gSources: "출처", gRecord: "기록할 것", gBadge: "가이드", gOnly: "가이드 있는 도구만", gJump: "사용 가이드 보기 ↓", copyCode: "복사", gCount: function (n) { return n + "개 도구에 단계별 가이드와 워크시트가 있습니다"; }, gConfirm: "워크시트 입력 내용을 모두 지울까요?",
+      kKey: "핵심 요약", kType: "유형", kStages: "생애주기 적용", kStagesSub: function (n, all) { return all + "단계 중 " + n + "단계"; }, kGuide: "사용 가이드", kGuideYes: "단계별 가이드 있음", kGuideGo: "가이드 보기 ↓", kGuideNo: "가이드 준비 중",
+      kNeeds: "관련 신뢰성 과제", kHere: "이 과제의 도구", kStart: "먼저 볼 도구", kStartSub: "단계별 가이드가 있는 도구 우선", kPeak: "도구가 가장 많은 단계",
+      kStd: "매핑된 표준", kPub: "발행된 표준", kDev: "개발 중인 표준", kDevSub: "발행되면 매월 점검에서 갱신",
       vGlance: "툴킷 한눈에 보기", vGlanceSub: "생애주기 단계마다 어떤 유형의 도구가 있는지 보여 줍니다.", vByStage: "단계별 도구 수 (유형별)", vByType: "도구 유형", vTypesHere: "이 과제의 도구 유형", vTools: "개",
       onPage: "이 페이지에서", toTop: "맨 위로", moreTools: function (n) { return "+ " + n + "개 더 보기 →"; }
     },
@@ -131,6 +134,9 @@
       finderTitle: "Quick finder", finderStage: "Your stage", finderNeed: "Your need", finderBtn: "Show tools", anyStage: "Any stage", anyNeed: "Any need",
       moreFilters: "Category & type filters", showing: function (n, all) { return n + " of " + all + " tools"; }, clearAll: "Clear all",
       guideTitle: "How to use · worksheet", gTime: "Time", gWho: "Who", gOut: "You'll get", gBefore: "Before you start", gSteps: "Step by step", gRead: "Reading the results", gPitfalls: "Common mistakes", gWorksheet: "Worksheet", gWsNote: "What you type is saved only in this browser and never sent anywhere.", gPrint: "Print / save as PDF", gCopy: "Copy as Markdown", gClear: "Clear all", gCopied: "Copied", gSources: "Sources", gRecord: "Record", gBadge: "Guide", gOnly: "Only tools with a guide", gJump: "Open the usage guide ↓", copyCode: "Copy", gCount: function (n) { return n + " tools have a step-by-step guide and worksheet"; }, gConfirm: "Clear everything in this worksheet?",
+      kKey: "Key points", kType: "Type", kStages: "Lifecycle coverage", kStagesSub: function (n, all) { return n + " of " + all + " stages"; }, kGuide: "Usage guide", kGuideYes: "Step-by-step guide available", kGuideGo: "Open guide ↓", kGuideNo: "Guide coming later",
+      kNeeds: "Trust needs it helps with", kHere: "Tools for this need", kStart: "Start with", kStartSub: "Tools with a step-by-step guide first", kPeak: "Stage with the most tools",
+      kStd: "Standards mapped", kPub: "Published", kDev: "In development", kDevSub: "Updated by the monthly check once published",
       vGlance: "The toolkit at a glance", vGlanceSub: "What kinds of tools exist for each lifecycle stage.", vByStage: "Tools per stage, by type", vByType: "Tool types", vTypesHere: "Tool types for this need", vTools: "tools",
       onPage: "On this page", toTop: "Back to top", moreTools: function (n) { return "+ " + n + " more →"; }
     }
@@ -202,6 +208,13 @@
   }
 
   /* ---------- pages ---------- */
+  function kp(items) {
+    return '<section class="kp-wrap"><div class="kp-lbl">' + esc(t().kKey) + '</div><div class="kp kp-' + items.length + '">' + items.map(function (x) {
+      var inner = '<span class="kp-k">' + esc(x.k) + '</span><b class="kp-v">' + x.v + "</b>" + (x.sub ? '<span class="kp-s">' + x.sub + "</span>" : "");
+      return x.href ? '<a class="kp-t tone-' + (x.tone || "blue") + '" href="' + x.href + '"' + (x.id ? ' id="' + x.id + '"' : "") + ">" + inner + "</a>" : '<div class="kp-t tone-' + (x.tone || "blue") + '">' + inner + "</div>";
+    }).join("") + "</div></section>";
+  }
+
   function pageHome() {
     var tt = t();
     var oss = TOOLS.filter(function (x) { return x.type === "oss"; }).length;
@@ -339,6 +352,13 @@
       (GUIDES[id] ? ' <a class="btn ghost big-cta" href="#" id="to-guide">' + esc(tt.gJump) + "</a>" : "") + "</div></section>";
     var g = GUIDES[id], n = 0;
     function num() { n++; return '<span class="num">' + (n < 10 ? "0" : "") + n + "</span>"; }
+    var ds = dimsOf(x);
+    h += '<div class="wrap">' + kp([
+      { k: tt.kType, v: '<span class="kp-txt">' + esc(tt.type[x.type]) + "</span>", sub: esc(L(x.license)), tone: "blue" },
+      { k: tt.kStages, v: (x.stages || []).length + "<small> / " + OECD.length + "</small>", sub: esc((x.stages || []).map(function (sid) { var st = OECD.filter(function (o) { return o.id === sid; })[0]; return st ? L(st.name) : sid; }).join(" · ")), tone: "teal" },
+      { k: tt.kNeeds, v: String(ds.length), sub: esc(ds.map(function (d) { return L(DIM_BY[d].name); }).join(" · ")), href: ds[0] ? "#/trust/" + ds[0] : null, tone: "amber" },
+      g ? { k: tt.kGuide, v: '<span class="kp-txt">' + esc(tt.kGuideYes) + "</span>", sub: esc(tt.kGuideGo), href: "#", id: "kp-guide", tone: "green" } : { k: tt.kGuide, v: '<span class="kp-txt">—</span>', sub: esc(tt.kGuideNo), tone: "green" }
+    ]) + "</div>";
     h += '<div class="wrap"><div class="detail"><article class="article">';
     h += '<section><h2>' + num() + esc(tt.about) + '</h2><p class="lede">' + esc(L(x.desc)) + "</p></section>";
     if (g) h += guideHtml(id, g, num());
@@ -397,6 +417,7 @@
       fields.forEach(function (el) { data[el.getAttribute("data-f")] = el.type === "checkbox" ? el.checked : el.value; });
       try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
     }
+    var kg = $("kp-guide"); if (kg) kg.addEventListener("click", function (ev) { ev.preventDefault(); var el = $("guide"); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 120, behavior: "smooth" }); });
     var tg = $("to-guide");
     if (tg) tg.addEventListener("click", function (ev) { ev.preventDefault(); var el = $("guide"); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 120, behavior: "smooth" }); });
     document.querySelectorAll("#guide .gcopy").forEach(function (b) {
@@ -462,8 +483,13 @@
 
   function pageIso() {
     var tt = t();
+    var SD = window.ISO_STANDARDS || [], npub = SD.filter(function (x) { return x.status === "pub"; }).length;
     var h = '<section class="page-head"><div class="wrap"><h1>' + esc(tt.isoTitle) + "</h1><p>" + esc(tt.isoSub) + "</p></div></section>" +
-      '<div class="wrap"><div class="filters">' + lensToggle() +
+      '<div class="wrap">' + kp([
+        { k: tt.kStd, v: String(SD.length), sub: esc(ISO_LAYERS.map(function (l) { return L(l.name); }).join(" · ")), tone: "blue" },
+        { k: tt.kPub, v: String(npub), tone: "green" },
+        { k: tt.kDev, v: String(SD.length - npub), sub: esc(tt.kDevSub), tone: "amber" }
+      ]) + '<div class="filters">' + lensToggle() +
       chipRow(tt.isoLayer, "isoLayer", ISO_LAYERS.map(function (l) { return l.id; }), function (l) { return L(LAYER_BY[l].name); }, state.isoLayer) +
       chipRow(tt.isoPrinciple, "isoDim", DIMS.map(function (d) { return d.id; }), function (d) { return L(DIM_BY[d].name); }, state.isoDim) +
       '</div><p class="count" id="iso-count"></p><div class="matrix-wrap"><table class="matrix isom" id="iso-table"></table></div>' +
@@ -542,6 +568,13 @@
     var list = TOOLS.filter(function (x) { return dimsOf(x).indexOf(d.id) >= 0; });
     var h = '<section class="page-head trust-head" style="--c:' + d.color + '"><div class="wrap"><h1>' + esc(tt.trustTitle) + "</h1><p>" + esc(tt.trustSub) + '</p><div class="dchips" style="margin-top:18px">' +
       DIMS.map(function (x) { return dimChip(x.id, x.id === d.id); }).join("") + "</div></div></section>";
+    var starters = list.slice().sort(function (a, b) { return (GUIDES[b.id] ? 1 : 0) - (GUIDES[a.id] ? 1 : 0) || (a.type === "oss" ? -1 : 0) - (b.type === "oss" ? -1 : 0); }).slice(0, 3);
+    var pc = OECD.map(function (s) { return { s: s, n: list.filter(function (x) { return (x.stages || []).indexOf(s.id) >= 0; }).length }; }).sort(function (a, b) { return b.n - a.n; })[0];
+    h += '<div class="wrap">' + kp([
+      { k: tt.kHere, v: String(list.length), sub: esc(L(d.name)), href: "#/tools?dim=" + d.id, tone: "blue" },
+      { k: tt.kStart, v: '<span class="kp-txt">' + starters.map(function (x) { return esc(x.name) + (GUIDES[x.id] ? " ✎" : ""); }).join(", ") + "</span>", sub: esc(tt.kStartSub), href: starters[0] ? "#/tool/" + starters[0].id : null, tone: "green" },
+      pc ? { k: tt.kPeak, v: '<span class="kp-txt">' + esc(L(pc.s.name)) + "</span>", sub: esc(tt.nTools(pc.n)), tone: "amber" } : null
+    ].filter(Boolean)) + "</div>";
     h += '<div class="wrap"><div class="detail"><article class="article">';
     h += '<section><h2 style="font-size:28px"><span class="bigicon" style="color:' + d.color + '">' + d.icon + "</span>" + esc(L(d.name)) + "</h2></section>";
     h += '<section><h2><span class="num">01</span>' + esc(tt.tWhat) + '</h2><p class="lede">' + esc(L(d.what)) + "</p></section>";
