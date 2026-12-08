@@ -25,6 +25,7 @@
   function dimChip(id, on) { var d = DIM_BY[id]; return '<a class="dchip' + (on ? " on" : "") + '" style="--c:' + d.color + '" href="#/trust/' + id + '">' + d.icon + " " + esc(L(d.name)) + "</a>"; }
   var ISO_ICON = { inception: "◎", design: "⚙", vv: "✓", deployment: "⇪", operation: "◉", contval: "↻", reeval: "⟲", retirement: "⏏" };
   var TYPES = ["oss", "framework", "method", "directory"];
+  var TYPE_COLOR = { oss: "#0D9488", framework: "#2563EB", method: "#F59E0B", directory: "#7C3AED" };
 
   var T = {
     ko: {
@@ -77,6 +78,7 @@
       finderTitle: "빠른 찾기", finderStage: "지금 단계", finderNeed: "필요한 과제", finderBtn: "도구 보기", anyStage: "모든 단계", anyNeed: "모든 과제",
       moreFilters: "분야·유형 필터", showing: function (n, all) { return "전체 " + all + "개 중 " + n + "개"; }, clearAll: "모두 지우기",
       guideTitle: "사용 가이드 · 워크시트", gTime: "소요 시간", gWho: "참여자", gOut: "결과물", gBefore: "시작 전 준비", gSteps: "단계별 사용법", gRead: "결과 해석", gPitfalls: "자주 하는 실수", gWorksheet: "워크시트", gWsNote: "입력한 내용은 이 브라우저에만 저장되며 어디로도 전송되지 않습니다.", gPrint: "인쇄 / PDF 저장", gCopy: "마크다운으로 복사", gClear: "모두 지우기", gCopied: "복사했습니다", gSources: "출처", gRecord: "기록할 것", gBadge: "가이드", gOnly: "가이드 있는 도구만", gJump: "사용 가이드 보기 ↓", copyCode: "복사", gCount: function (n) { return n + "개 도구에 단계별 가이드와 워크시트가 있습니다"; }, gConfirm: "워크시트 입력 내용을 모두 지울까요?",
+      vGlance: "툴킷 한눈에 보기", vGlanceSub: "생애주기 단계마다 어떤 유형의 도구가 있는지 보여 줍니다.", vByStage: "단계별 도구 수 (유형별)", vByType: "도구 유형", vTypesHere: "이 과제의 도구 유형", vTools: "개",
       onPage: "이 페이지에서", toTop: "맨 위로", moreTools: function (n) { return "+ " + n + "개 더 보기 →"; }
     },
     en: {
@@ -129,6 +131,7 @@
       finderTitle: "Quick finder", finderStage: "Your stage", finderNeed: "Your need", finderBtn: "Show tools", anyStage: "Any stage", anyNeed: "Any need",
       moreFilters: "Category & type filters", showing: function (n, all) { return n + " of " + all + " tools"; }, clearAll: "Clear all",
       guideTitle: "How to use · worksheet", gTime: "Time", gWho: "Who", gOut: "You'll get", gBefore: "Before you start", gSteps: "Step by step", gRead: "Reading the results", gPitfalls: "Common mistakes", gWorksheet: "Worksheet", gWsNote: "What you type is saved only in this browser and never sent anywhere.", gPrint: "Print / save as PDF", gCopy: "Copy as Markdown", gClear: "Clear all", gCopied: "Copied", gSources: "Sources", gRecord: "Record", gBadge: "Guide", gOnly: "Only tools with a guide", gJump: "Open the usage guide ↓", copyCode: "Copy", gCount: function (n) { return n + " tools have a step-by-step guide and worksheet"; }, gConfirm: "Clear everything in this worksheet?",
+      vGlance: "The toolkit at a glance", vGlanceSub: "What kinds of tools exist for each lifecycle stage.", vByStage: "Tools per stage, by type", vByType: "Tool types", vTypesHere: "Tool types for this need", vTools: "tools",
       onPage: "On this page", toTop: "Back to top", moreTools: function (n) { return "+ " + n + " more →"; }
     }
   };
@@ -225,6 +228,10 @@
     h += '</div>' + (state.lens === "oecd" ? '<div class="govern"><b>' + esc(tt.govern) + "</b>" + gov.map(function (x) { return '<a href="#/tool/' + x.id + '">' + esc(x.name) + "</a>"; }).join(" · ") + "</div>" : "") +
       '<div class="card stage-panel" id="stage-panel"></div></section>';
 
+    h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.vGlance) + "</h2><p>" + esc(tt.vGlanceSub) + '</p></div></div><div class="glance"><div class="card fig"><h3>' + esc(tt.vByStage) + "</h3>" +
+      CH.columns(OECD.map(function (s) { return { label: L(s.name), parts: TYPES.map(function (ty) { return { k: tt.type[ty], color: TYPE_COLOR[ty], v: TOOLS.filter(function (x) { return x.type === ty && (x.stages || []).indexOf(s.id) >= 0; }).length }; }) }; }), { h: 160 }) +
+      '<ul class="ch-leg row">' + TYPES.map(function (ty) { return '<li><i style="background:' + TYPE_COLOR[ty] + '"></i>' + esc(tt.type[ty]) + "</li>"; }).join("") + "</ul></div>" +
+      '<div class="card fig"><h3>' + esc(tt.vByType) + "</h3>" + CH.donut(TYPES.map(function (ty) { return { v: TOOLS.filter(function (x) { return x.type === ty; }).length, color: TYPE_COLOR[ty], label: tt.type[ty] }; }), { n: TOOLS.length, label: tt.vTools }) + "</div></div></section>";
     h += '<section class="block"><div class="sec-head"><div><h2>' + esc(tt.trustHead) + "</h2><p>" + esc(tt.trustHeadSub) + '</p></div><a href="#/trust/impact">' + esc(tt.navTrust) + ' →</a></div><div class="dims">';
     DIMS.forEach(function (d) {
       var n = TOOLS.filter(function (x) { return dimsOf(x).indexOf(d.id) >= 0; }).length;
@@ -550,7 +557,7 @@
       '</div><p class="muted small" style="margin-top:10px">' + esc(tt.trustNote) + "</p></section>";
     h += "</article>";
     // side: other dims
-    h += '<aside class="card facts"><dl>' + DIMS.map(function (x) {
+    h += '<aside class="card facts"><div class="side-vis" style="border-top:0;margin-top:0"><h4>' + esc(tt.vTypesHere) + "</h4>" + CH.donut(TYPES.map(function (ty) { return { v: list.filter(function (x) { return x.type === ty; }).length, color: TYPE_COLOR[ty], label: tt.type[ty] }; }), { n: list.length, label: tt.vTools }) + "</div><dl>" + DIMS.map(function (x) {
       var n = TOOLS.filter(function (y) { return dimsOf(y).indexOf(x.id) >= 0; }).length;
       return '<dt style="margin-top:10px"><a href="#/trust/' + x.id + '" style="text-decoration:none;color:' + (x.id === d.id ? x.color : "inherit") + '">' + x.icon + " " + esc(L(x.name)) + "</a></dt><dd class=\"muted small\" style=\"font-weight:500\">" + esc(tt.nTools(n)) + "</dd>";
     }).join("") + "</dl><div style='height:14px'></div></aside></div></div>";
